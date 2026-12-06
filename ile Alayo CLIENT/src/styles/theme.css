@@ -1,0 +1,79 @@
+/* =========================================================
+   Ilé Aláyọ̀ colours (forest green)
+   Bootstrap is loaded first in main.jsx, then this file
+   changes its colours to ours.
+   ========================================================= */
+
+:root {
+  /* Brand green, light to dark */
+  --brand-50: #E8F3EE;
+  --brand-100: #CFE7DB;
+  --brand-200: #A8D5C0;
+  --brand-300: #74BA9A;
+  --brand-400: #3F9473;
+  --brand-500: #1F6F50;   /* main green */
+  --brand-600: #1A5E44;   /* button hover */
+  --brand-700: #14503A;   /* button pressed */
+  --brand-800: #0F3E2D;
+  --brand-900: #0A2E21;
+
+  /* Neutrals */
+  --ink: #111111;         /* headings (same black as the logo) */
+  --text: #2B2B2B;
+  --muted: #6B6B6B;
+  --line: #E5E7EB;
+  --canvas: #F7F8F7;
+  --warning: #D4952B;
+  --danger: #C0392B;
+
+  /* Font for the whole app */
+  --bs-body-font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Tell Bootstrap to use our colours */
+  --bs-primary: #1F6F50;
+  --bs-primary-rgb: 31, 111, 80;
+  --bs-success: #1F6F50;
+  --bs-success-rgb: 31, 111, 80;
+  --bs-body-color: #2B2B2B;
+  --bs-heading-color: #111111;
+  --bs-link-color: #1F6F50;
+  --bs-link-color-rgb: 31, 111, 80;
+  --bs-link-hover-color: #14503A;
+  --bs-link-hover-color-rgb: 20, 80, 58;
+  --bs-border-color: #E5E7EB;
+  --bs-border-radius: 0.5rem;
+}
+
+/* Green buttons */
+.btn-primary {
+  --bs-btn-bg: #1F6F50;
+  --bs-btn-border-color: #1F6F50;
+  --bs-btn-hover-bg: #1A5E44;
+  --bs-btn-hover-border-color: #1A5E44;
+  --bs-btn-active-bg: #14503A;
+  --bs-btn-active-border-color: #14503A;
+  --bs-btn-disabled-bg: #1F6F50;
+  --bs-btn-disabled-border-color: #1F6F50;
+  font-weight: 600;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #1F6F50;
+  --bs-btn-border-color: #1F6F50;
+  --bs-btn-hover-bg: #1F6F50;
+  --bs-btn-hover-border-color: #1F6F50;
+  --bs-btn-active-bg: #14503A;
+  font-weight: 600;
+}
+
+/* Form boxes glow green when clicked */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--brand-300);
+  box-shadow: 0 0 0 0.25rem rgba(31, 111, 80, 0.2);
+}
+
+.form-check-input:checked {
+  background-color: #1F6F50;
+  border-color: #1F6F50;
+}

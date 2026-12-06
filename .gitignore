@@ -1,0 +1,16 @@
+# Files that must never go to GitHub (for both the API and the client)
+
+# Installed packages (Vercel installs them itself)
+node_modules/
+
+# Secret keys and passwords
+.env
+.env.local
+
+# Build output and Vercel settings
+dist/
+.vercel/
+
+# Computer clutter
+.DS_Store
+Thumbs.db

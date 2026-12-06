@@ -1,0 +1,421 @@
+/* Layout and custom pieces that Bootstrap doesn't cover */
+
+html, body, #root { height: 100%; }
+#root { display: flex; flex-direction: column; }
+main { flex: 1 0 auto; }
+
+/* Navbar: white with the black logo (default) */
+.ia-navbar { background: #fff; border-bottom: 1px solid var(--line); }
+.ia-navbar .nav-link { color: var(--ink); font-weight: 500; }
+.ia-navbar .nav-link.active,
+.ia-navbar .nav-link:hover { color: var(--brand-500); }
+.ia-logo { height: 42px; width: auto; display: block; }
+@media (max-width: 575.98px) { .ia-logo { height: 36px; } }
+
+/* Green surfaces with the white logo: landing hero and auth screens */
+.ia-hero { background: var(--brand-500); color: #fff; }
+
+/* Hero photo: happy tenant. A dark green layer sits on top so the white text stays readable.
+   Put the photo in public/images/hero-tenant.jpg */
+.ia-hero-photo {
+  background-color: var(--brand-700);
+  background-image: linear-gradient(90deg, rgba(10, 46, 33, 0.88) 0%, rgba(20, 80, 58, 0.72) 45%, rgba(31, 111, 80, 0.45) 100%), url("/images/hero-tenant.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Log-in photo: keys being handed over (public/images/login-keys.jpg) */
+.ia-auth.ia-login-photo {
+  background-color: var(--brand-700);
+  background-image: linear-gradient(rgba(10, 46, 33, 0.72), rgba(20, 80, 58, 0.55)), url("/images/login-keys.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Sign-up photo: a happy new tenant with his keys (public/images/signup-celebrate.jpg) */
+.ia-auth.ia-signup-photo {
+  background-color: var(--brand-700);
+  background-image: linear-gradient(rgba(10, 46, 33, 0.72), rgba(20, 80, 58, 0.55)), url("/images/signup-celebrate.jpg");
+  background-size: cover;
+  background-position: center top;
+}
+.ia-hero h1, .ia-hero h2 { color: #fff; }
+
+/* Taller home page hero: the text and search box sit in the middle, top to bottom.
+   Phones: a bit more space. Tablets: 70% of the screen. Laptops and bigger: 85% of the screen. */
+.ia-hero-photo {
+  display: flex;
+  align-items: center;
+  padding-top: 4rem !important;
+  padding-bottom: 4rem !important;
+}
+.ia-hero-photo > .container { width: 100%; }
+@media (min-width: 768px) {
+  .ia-hero-photo { min-height: 70vh; }
+}
+@media (min-width: 992px) {
+  .ia-hero-photo { min-height: 85vh; }
+}
+.ia-hero-logo { height: 110px; width: auto; }
+.ia-auth { min-height: 100%; background: var(--brand-500); display: flex; align-items: center; padding: 2rem 0; }
+button, input, select, textarea { font-family: inherit; }
+.ia-auth { position: relative; }
+
+/* Onboarding photo: happy family with keys (public/images/onboarding-family.jpg).
+   The family stands on the right, so the green layer is lighter on that side. */
+.ia-auth.ia-onboarding-photo {
+  background-color: var(--brand-700);
+  background-image: linear-gradient(90deg, rgba(10, 46, 33, 0.85) 0%, rgba(20, 80, 58, 0.65) 50%, rgba(31, 111, 80, 0.35) 100%), url("/images/onboarding-family.jpg");
+  background-size: cover;
+  background-position: right center;
+}
+/* "Back to home" link in the top-left corner of the log in / sign up pages */
+.ia-back-home {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+}
+.ia-back-home:hover { background: #fff; color: var(--brand-700); }
+@media (max-width: 575.98px) {
+  /* On phones the link sits above the logo instead of floating over it */
+  .ia-auth { flex-direction: column; }
+  .ia-back-home { position: static; align-self: flex-start; margin: 0 0 16px 16px; }
+}
+.ia-auth-card { background: #fff; border-radius: 1rem; padding: 2rem; max-width: 460px; width: 100%; margin: 0 auto; }
+.ia-auth-logo { height: 84px; width: auto; display: block; margin: 0 auto 1.25rem; }
+
+/* Search box on the hero */
+.ia-search { background: #fff; border-radius: 0.75rem; padding: 1rem; color: var(--ink); }
+
+/* Role choice cards on sign-up */
+.ia-role { border: 2px solid var(--line); border-radius: 0.75rem; padding: 1rem; cursor: pointer; height: 100%; }
+.ia-role:hover { border-color: var(--brand-200); }
+.ia-role.selected { border-color: var(--brand-500); background: var(--brand-50); }
+.ia-role i { font-size: 1.5rem; color: var(--brand-500); }
+
+/* Small pieces */
+.ia-price { background: var(--brand-50); color: var(--brand-900); font-weight: 700; border-radius: 0.4rem; padding: 0.15rem 0.5rem; }
+.ia-verified { color: var(--brand-500); }
+.ia-canvas { background: var(--canvas); }
+.ia-footer { background: var(--brand-500); color: rgba(255, 255, 255, 0.8); }
+.ia-step-icon { width: 48px; height: 48px; border-radius: 50%; background: var(--brand-50); color: var(--brand-500); display: inline-flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+
+/* Form error text under a box */
+.ia-error { color: var(--danger); font-size: 0.85rem; }
+.ia-label { font-weight: 600; margin-bottom: 0.35rem; display: block; }
+
+
+/* Password box with the eye button inside it */
+.ia-password { position: relative; }
+.ia-password .form-control { padding-right: 3rem; }
+.ia-password-eye {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  transform: translateY(-50%);
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+.ia-password-eye:hover { color: var(--brand-500); }
+/* Bootstrap's red warning icon would sit under the eye, so hide it */
+.ia-password .form-control.is-invalid { background-image: none; }
+
+/* Landlord verification + admin review cards */
+.ia-doc-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.ia-doc-done { color: var(--brand-500); font-weight: 500; }
+.ia-decision { min-width: 260px; }
+
+/* Admin tabs in brand green */
+.ia-tabs .nav-link { color: var(--ink); font-weight: 500; }
+.ia-tabs .nav-link.active { background: var(--brand-500); color: #fff; }
+
+/* ---------- Listing form ---------- */
+.ia-form-section {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.ia-form-title { font-weight: 600; margin-bottom: 16px; }
+.ia-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--brand-50);
+  border-radius: 8px;
+  color: var(--brand-800);
+}
+
+/* Map for dropping the pin */
+.ia-map { height: 340px; width: 100%; border-radius: 10px; border: 1px solid var(--line); z-index: 0; }
+.ia-map-pin { background: none; border: none; outline: none; }
+.ia-map-pin:focus { outline: none; }
+.ia-map-pin i { font-size: 36px; color: var(--brand-500); text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); }
+
+/* Photo grid */
+.ia-photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+.ia-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+}
+.ia-photo img { width: 100%; height: 100%; object-fit: cover; }
+.ia-cover-tag {
+  position: absolute; top: 6px; left: 6px;
+  background: var(--brand-500); color: #fff;
+  font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+}
+.ia-photo-actions { position: absolute; bottom: 6px; right: 6px; display: flex; gap: 4px; }
+.ia-photo-add {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 2px dashed var(--brand-200); color: var(--brand-500); cursor: pointer; background: var(--brand-50);
+}
+.ia-photo-add:hover { border-color: var(--brand-400); }
+.ia-photo-add.disabled { cursor: wait; opacity: 0.7; }
+
+/* ---------- My listings ---------- */
+.ia-listing-row {
+  display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+  padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 12px;
+}
+.ia-listing-thumb {
+  width: 120px; height: 90px; border-radius: 8px; overflow: hidden;
+  background: var(--canvas); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.ia-listing-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.ia-listing-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.ia-price { color: var(--brand-500); font-weight: 700; }
+.ia-badge-live { background: var(--brand-500); color: #fff; }
+
+/* Dashboard number tiles */
+.ia-stat {
+  display: flex; flex-direction: column; padding: 16px;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  color: var(--muted); text-decoration: none;
+}
+.ia-stat:hover { border-color: var(--brand-300); }
+.ia-stat-number { font-size: 28px; font-weight: 700; color: var(--ink); }
+
+/* ---------- Find a home ---------- */
+.ia-filters {
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px;
+  position: sticky; top: 90px;
+}
+.ia-results-map { height: 620px; width: 100%; border-radius: 12px; border: 1px solid var(--line); z-index: 0; }
+
+/* Listing card in the results */
+.ia-card {
+  display: block; height: 100%; background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  overflow: hidden; color: var(--text); text-decoration: none; transition: box-shadow 0.15s, transform 0.15s;
+}
+.ia-card:hover { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); transform: translateY(-2px); color: var(--text); }
+.ia-card-photo {
+  position: relative; aspect-ratio: 4 / 3; background: var(--canvas);
+  display: flex; align-items: center; justify-content: center;
+}
+.ia-card-photo img { width: 100%; height: 100%; object-fit: cover; }
+.ia-card-type, .ia-card-verified {
+  position: absolute; top: 10px; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+}
+.ia-card-type { left: 10px; background: rgba(255, 255, 255, 0.92); color: var(--ink); }
+.ia-card-verified { right: 10px; background: var(--brand-500); color: #fff; }
+.ia-card-body { padding: 14px 16px 16px; }
+.ia-card-title { font-weight: 600; margin: 2px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ia-card-facts { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; color: var(--muted); margin-top: 6px; }
+
+/* Price tags on the map */
+.ia-price-pin { background: none; border: none; }
+.ia-price-pin span {
+  display: inline-block; transform: translate(-50%, -100%);
+  background: var(--brand-500); color: #fff; font-weight: 700; font-size: 13px;
+  padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); border: 2px solid #fff;
+}
+.ia-price-pin:hover span { background: var(--brand-700); }
+.ia-popup { width: 200px; }
+
+/* Numbered circle for a group of homes on the map */
+.ia-cluster { background: none; border: none; }
+.ia-cluster span {
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--brand-500); color: #fff; font-weight: 700; font-size: 15px;
+  border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(31, 111, 80, 0.25);
+}
+.ia-cluster:hover span { background: var(--brand-700); }
+.ia-popup img { width: 100%; height: 110px; object-fit: cover; border-radius: 6px; margin-bottom: 6px; }
+
+/* ---------- Listing details ---------- */
+.ia-gallery {
+  position: relative; aspect-ratio: 16 / 10; background: var(--canvas); border-radius: 12px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.ia-gallery img { width: 100%; height: 100%; object-fit: cover; }
+.ia-gallery-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 40px; height: 40px; border-radius: 50%; border: none;
+  background: rgba(255, 255, 255, 0.9); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+.ia-gallery-btn.left { left: 12px; }
+.ia-gallery-btn.right { right: 12px; }
+.ia-gallery-count {
+  position: absolute; bottom: 12px; right: 12px; background: rgba(0, 0, 0, 0.6); color: #fff;
+  font-size: 13px; padding: 2px 10px; border-radius: 999px;
+}
+.ia-thumbs { display: flex; gap: 8px; margin-top: 8px; overflow-x: auto; }
+.ia-thumb { flex: 0 0 80px; height: 60px; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: none; }
+.ia-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.ia-thumb.active { border-color: var(--brand-500); }
+
+.ia-side-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.ia-fees { font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+.ia-fees-total { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 2px; font-weight: 700; color: var(--ink); }
+.ia-avatar-lg { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
+
+/* ---------- Heart (save) button on cards ---------- */
+.ia-heart {
+  position: absolute; bottom: 10px; right: 10px;
+  width: 38px; height: 38px; border-radius: 50%; border: none;
+  background: rgba(255, 255, 255, 0.95); color: var(--ink); font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+.ia-heart:hover { transform: scale(1.08); }
+.ia-heart.saved { color: var(--brand-500); }
+
+/* ---------- Messages ---------- */
+.ia-inbox {
+  display: flex; height: calc(100vh - 190px); min-height: 480px;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+}
+.ia-inbox-list { width: 340px; flex-shrink: 0; border-right: 1px solid var(--line); overflow-y: auto; }
+.ia-inbox-chat { flex-grow: 1; display: flex; min-width: 0; }
+@media (max-width: 991px) {
+  .ia-inbox { height: calc(100vh - 150px); }
+  .ia-inbox-list { width: 100%; border-right: none; }
+}
+.ia-inbox-item {
+  display: flex; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line);
+  color: var(--text); text-decoration: none;
+}
+.ia-inbox-item:hover { background: var(--canvas); color: var(--text); }
+.ia-inbox-item.active { background: var(--brand-50); }
+.ia-inbox-thumb { width: 52px; height: 52px; border-radius: 8px; object-fit: cover; background: var(--canvas); flex-shrink: 0; }
+.min-w-0 { min-width: 0; }
+
+/* One open chat */
+.ia-chat { display: flex; flex-direction: column; width: 100%; height: 100%; }
+.ia-chat-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.ia-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.ia-chat-listing {
+  display: flex; gap: 12px; align-items: center; padding: 10px 16px;
+  background: var(--canvas); border-bottom: 1px solid var(--line);
+}
+.ia-chat-listing img { width: 56px; height: 44px; border-radius: 6px; object-fit: cover; }
+.ia-chat-body { flex-grow: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.ia-bubble-row { display: flex; }
+.ia-bubble-row.mine { justify-content: flex-end; }
+.ia-bubble {
+  max-width: 75%; padding: 8px 12px; border-radius: 14px 14px 14px 4px;
+  background: var(--canvas); border: 1px solid var(--line); color: var(--text); word-wrap: break-word;
+}
+.ia-bubble.mine { background: var(--brand-500); border-color: var(--brand-500); color: #fff; border-radius: 14px 14px 4px 14px; }
+.ia-bubble-time { font-size: 11px; opacity: 0.7; text-align: right; margin-top: 2px; }
+.ia-chat-input {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end;
+  padding: 12px 16px; border-top: 1px solid var(--line);
+}
+.ia-chat-input textarea { flex: 1; resize: none; max-height: 120px; }
+
+/* Smaller tabs inside an admin section */
+.ia-subtabs .nav-link { padding: 4px 14px; font-size: 14px; }
+
+/* Accordion (About and FAQs on the home page) */
+.ia-section-tag {
+  display: inline-block; background: var(--brand-50); color: var(--brand-500);
+  font-size: 13px; font-weight: 600; padding: 3px 12px; border-radius: 20px;
+}
+.ia-accordion { display: flex; flex-direction: column; gap: 10px; }
+.ia-accordion-item { border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.ia-accordion-item.open { border-color: var(--brand-200); }
+.ia-accordion-question {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  background: none; border: none; padding: 14px 18px; text-align: left;
+  font-weight: 600; color: var(--ink);
+}
+.ia-accordion-item.open .ia-accordion-question { color: var(--brand-500); }
+.ia-accordion-question i { color: var(--brand-500); flex-shrink: 0; }
+.ia-accordion-answer { padding: 0 18px 16px; color: var(--muted); line-height: 1.6; }
+#about, #faq { scroll-margin-top: 90px; }
+
+/* Footer (green, with white text) */
+.ia-footer-title { font-weight: 600; color: #fff; margin-bottom: 10px; }
+.ia-footer-links { list-style: none; padding: 0; margin: 0; font-size: 14px; }
+.ia-footer-links li { margin-bottom: 8px; }
+.ia-footer-links a { color: rgba(255, 255, 255, 0.8); text-decoration: none; }
+.ia-footer-links a:hover { color: #fff; text-decoration: underline; }
+.ia-footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.2); }
+.ia-footer strong { color: #fff; }
+
+/* "Are you sure?" box (delete, mark as rented) */
+.ia-confirm-backdrop {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(10, 46, 33, 0.55);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.ia-confirm-box {
+  background: #fff; border-radius: 14px; padding: 28px 24px 24px;
+  width: 100%; max-width: 420px; text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+.ia-confirm-icon {
+  width: 56px; height: 56px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 1.5rem;
+  background: var(--brand-50); color: var(--brand-500);
+}
+.ia-confirm-icon.danger { background: #FBEAEA; color: var(--danger); }
+.ia-confirm-listing {
+  display: flex; align-items: center; gap: 12px; text-align: left;
+  border: 1px solid var(--line); border-radius: 10px; padding: 8px; margin-bottom: 14px;
+}
+.ia-confirm-listing img, .ia-confirm-nophoto {
+  width: 64px; height: 48px; border-radius: 6px; object-fit: cover; flex-shrink: 0;
+}
+.ia-confirm-nophoto { background: var(--canvas); display: flex; align-items: center; justify-content: center; color: var(--muted); }
+
+/* Terms and Privacy pages */
+.ia-legal { max-width: 780px; line-height: 1.7; }
+.ia-legal h2 { font-size: 1.15rem; margin-top: 2rem; margin-bottom: 0.6rem; }
+.ia-legal ul { padding-left: 1.2rem; }
+.ia-legal li { margin-bottom: 0.35rem; }
+
+/* Share buttons on a home's page */
+.ia-share { border-top: 1px solid var(--line); padding-top: 14px; }
+.ia-btn-whatsapp { background: #25D366; border-color: #25D366; color: #fff; font-weight: 600; }
+.ia-btn-whatsapp:hover { background: #1EBE5A; border-color: #1EBE5A; color: #fff; }
