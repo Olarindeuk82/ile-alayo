@@ -528,8 +528,9 @@ button, input, select, textarea { font-family: inherit; }
 
 /* Share buttons on a home's page */
 .ia-share { border-top: 1px solid var(--line); padding-top: 14px; }
-.ia-btn-whatsapp { background: #25D366; border-color: #25D366; color: #fff; font-weight: 600; }
-.ia-btn-whatsapp:hover { background: #1EBE5A; border-color: #1EBE5A; color: #fff; }
+/* A deeper WhatsApp green, so the white text is easy to read (the bright #25D366 was too faint) */
+.ia-btn-whatsapp { background: #1A7F45; border-color: #1A7F45; color: #fff; font-weight: 600; }
+.ia-btn-whatsapp:hover { background: #156B3A; border-color: #156B3A; color: #fff; }
 
 /* ---------- Dark mode fixes for white-on-photo pieces ---------- */
 [data-bs-theme="dark"] .ia-card-type { background: rgba(22, 32, 28, 0.92); color: var(--ink); }

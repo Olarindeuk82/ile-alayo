@@ -152,3 +152,15 @@
 [data-bs-theme="dark"] .text-dark { color: #F2F7F4 !important; }
 [data-bs-theme="dark"] .btn-light { --bs-btn-bg: #1F2B26; --bs-btn-border-color: #26332D; --bs-btn-color: #DCE6E0; --bs-btn-hover-bg: #26332D; --bs-btn-hover-color: #fff; }
 [data-bs-theme="dark"] .btn-outline-dark { --bs-btn-color: #DCE6E0; --bs-btn-border-color: #3A4A43; --bs-btn-hover-bg: #DCE6E0; --bs-btn-hover-color: #111; }
+
+/* Grey helper text: Bootstrap's grey is too faint on dark backgrounds */
+[data-bs-theme="dark"] .text-secondary,
+[data-bs-theme="dark"] .text-muted { color: #A7B7AE !important; }
+[data-bs-theme="dark"] .btn-outline-secondary {
+  --bs-btn-color: #C3D3CA;
+  --bs-btn-border-color: #3A4A43;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #26332D;
+  --bs-btn-hover-border-color: #4A5C54;
+  --bs-btn-active-bg: #26332D;
+}
