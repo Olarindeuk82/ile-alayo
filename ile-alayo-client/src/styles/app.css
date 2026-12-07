@@ -4,13 +4,118 @@ html, body, #root { height: 100%; }
 #root { display: flex; flex-direction: column; }
 main { flex: 1 0 auto; }
 
-/* Navbar: white with the black logo (default) */
-.ia-navbar { background: #fff; border-bottom: 1px solid var(--line); }
-.ia-navbar .nav-link { color: var(--ink); font-weight: 500; }
-.ia-navbar .nav-link.active,
-.ia-navbar .nav-link:hover { color: var(--brand-500); }
-.ia-logo { height: 42px; width: auto; display: block; }
-@media (max-width: 575.98px) { .ia-logo { height: 36px; } }
+/* ---------- Navbar ----------
+   White with the black logo (light mode), dark with the white logo (dark mode).
+   Desktop (1200px and up): home types in the middle, icons and account on the right.
+   Smaller screens: logo + sun/moon + menu button, and the menu opens below. */
+/* flex-shrink: 0 stops the page layout (#root is a flex column) from squashing the bar
+   back to 72px when the phone menu opens. Without it the menu spills over the page. */
+.ia-navbar { background: var(--surface); border-bottom: 1px solid var(--line); padding: 0; flex-shrink: 0; }
+.ia-nav-inner { min-height: 72px; }
+.ia-logo { height: 44px; width: auto; display: block; }
+@media (max-width: 575.98px) { .ia-logo { height: 38px; } }
+
+.ia-navbar .nav-link { color: var(--text); font-weight: 500; font-size: 15px; }
+.ia-navbar .nav-link:hover { color: var(--brand-text); }
+.ia-navbar .nav-link.active { color: var(--brand-text); font-weight: 600; }
+.ia-more-btn { background: none; border: none; }
+
+/* Desktop: links are full height with a green line under the active one */
+@media (min-width: 1200px) {
+  /* margin-left: extra space between the logo and the first link (logo already has 24px) */
+  .ia-nav-links { gap: 26px; align-self: stretch; margin-left: 32px; }
+  .ia-nav-links .nav-item { display: flex; }
+  .ia-navbar .ia-nav-links .nav-link {
+    display: flex; align-items: center; padding: 3px 0 0;
+    border-bottom: 3px solid transparent;
+  }
+  .ia-navbar .ia-nav-links .nav-link.active { border-bottom-color: var(--brand-text); }
+}
+
+/* Round icon buttons: sun/moon, heart, messages, menu */
+.ia-icon-btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: none; background: transparent; color: var(--ink); font-size: 20px;
+  text-decoration: none;
+}
+.ia-icon-btn:hover { background: var(--brand-50); color: var(--brand-text); }
+.ia-theme-btn { border: 1px solid var(--line); font-size: 18px; }
+
+/* Little number badges on the icons */
+.ia-count {
+  position: absolute; top: 3px; right: 0;
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+  font-size: 11px; font-weight: 600; line-height: 14px; text-align: center;
+  color: #fff; border: 2px solid var(--surface);
+}
+.ia-count-green { background: #1F6F50; }
+.ia-count-red { background: var(--danger); }
+.ia-count-inline {
+  min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px;
+  background: #1F6F50; color: #fff; font-size: 12px; font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+
+.ia-nav-btn { height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 20px; border-radius: 10px; }
+.ia-admin-pill {
+  height: 30px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 15px;
+  background: var(--brand-50); color: var(--brand-text); font-size: 13px; font-weight: 600;
+}
+
+/* Avatar button that opens the account menu */
+.ia-avatar-btn {
+  display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px 0 4px;
+  border-radius: 22px; border: 1px solid var(--line); background: var(--canvas); color: var(--ink);
+}
+.ia-avatar-btn:hover { border-color: var(--brand-300); }
+.ia-avatar-circle {
+  width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+  background: #1F6F50; color: #fff; font-weight: 600; font-size: 14px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.ia-avatar-big .ia-avatar-circle { width: 44px; height: 44px; font-size: 16px; }
+img.ia-avatar-circle { object-fit: cover; }
+.ia-muted { color: var(--muted); }
+
+/* Dropdown boxes (More menu and account menu) */
+.ia-dropdown {
+  position: absolute; top: calc(100% + 8px); z-index: 1050;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14); padding: 8px;
+}
+[data-bs-theme="dark"] .ia-dropdown { box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55); }
+.ia-more-menu { left: -12px; width: 320px; }
+.ia-account-menu { right: 0; width: 260px; }
+.ia-dropdown-title { padding: 6px 12px 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.ia-more-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.ia-dropdown-line { border-top: 1px solid var(--line); margin: 6px 0; }
+.ia-dropdown-item {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  min-height: 44px; padding: 0 12px; border-radius: 10px; border: none; background: none;
+  color: var(--ink); font-size: 14px; text-decoration: none; text-align: left;
+}
+.ia-dropdown-item:hover { background: var(--brand-50); color: var(--ink); }
+.ia-dropdown-highlight { background: var(--brand-50); color: var(--brand-text); font-weight: 600; margin-top: 4px; }
+.ia-logout { color: var(--danger); font-weight: 500; }
+.ia-logout:hover { color: var(--danger); }
+[data-bs-theme="dark"] .ia-logout { color: #F08A7E; }
+.ia-account-head { padding: 8px 12px 12px; border-bottom: 1px solid var(--line); margin-bottom: 6px; color: var(--ink); }
+
+/* Phones and tablets: the menu opens below the bar */
+@media (max-width: 1199.98px) {
+  /* Long menu on a short phone: it scrolls inside the bar instead of running off the screen */
+  .ia-navbar .navbar-collapse {
+    padding: 8px 0 16px; border-top: 1px solid var(--line); margin-top: 6px;
+    max-height: calc(100vh - 80px); overflow-y: auto;
+  }
+  .ia-navbar .nav-link { padding: 12px; border-radius: 10px; font-size: 16px; }
+  .ia-navbar .nav-link.active { background: var(--brand-50); }
+  .ia-more-btn { width: 100%; text-align: left; }
+  .ia-dropdown { position: static; box-shadow: none; border: none; padding: 0 0 0 12px; width: auto; }
+  .ia-dropdown-item { font-size: 16px; min-height: 48px; }
+  .ia-mobile-account { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; }
+}
 
 /* Green surfaces with the white logo: landing hero and auth screens */
 .ia-hero { background: var(--brand-500); color: #fff; }
@@ -90,24 +195,24 @@ button, input, select, textarea { font-family: inherit; }
   .ia-auth { flex-direction: column; }
   .ia-back-home { position: static; align-self: flex-start; margin: 0 0 16px 16px; }
 }
-.ia-auth-card { background: #fff; border-radius: 1rem; padding: 2rem; max-width: 460px; width: 100%; margin: 0 auto; }
+.ia-auth-card { background: var(--surface); border-radius: 1rem; padding: 2rem; max-width: 460px; width: 100%; margin: 0 auto; }
 .ia-auth-logo { height: 84px; width: auto; display: block; margin: 0 auto 1.25rem; }
 
 /* Search box on the hero */
-.ia-search { background: #fff; border-radius: 0.75rem; padding: 1rem; color: var(--ink); }
+.ia-search { background: var(--surface); border-radius: 0.75rem; padding: 1rem; color: var(--ink); }
 
 /* Role choice cards on sign-up */
 .ia-role { border: 2px solid var(--line); border-radius: 0.75rem; padding: 1rem; cursor: pointer; height: 100%; }
 .ia-role:hover { border-color: var(--brand-200); }
 .ia-role.selected { border-color: var(--brand-500); background: var(--brand-50); }
-.ia-role i { font-size: 1.5rem; color: var(--brand-500); }
+.ia-role i { font-size: 1.5rem; color: var(--brand-text); }
 
 /* Small pieces */
 .ia-price { background: var(--brand-50); color: var(--brand-900); font-weight: 700; border-radius: 0.4rem; padding: 0.15rem 0.5rem; }
-.ia-verified { color: var(--brand-500); }
+.ia-verified { color: var(--brand-text); }
 .ia-canvas { background: var(--canvas); }
 .ia-footer { background: var(--brand-500); color: rgba(255, 255, 255, 0.8); }
-.ia-step-icon { width: 48px; height: 48px; border-radius: 50%; background: var(--brand-50); color: var(--brand-500); display: inline-flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+.ia-step-icon { width: 48px; height: 48px; border-radius: 50%; background: var(--brand-50); color: var(--brand-text); display: inline-flex; align-items: center; justify-content: center; font-size: 1.4rem; }
 
 /* Form error text under a box */
 .ia-error { color: var(--danger); font-size: 0.85rem; }
@@ -129,7 +234,7 @@ button, input, select, textarea { font-family: inherit; }
   color: var(--muted);
   font-size: 1.15rem;
 }
-.ia-password-eye:hover { color: var(--brand-500); }
+.ia-password-eye:hover { color: var(--brand-text); }
 /* Bootstrap's red warning icon would sit under the eye, so hide it */
 .ia-password .form-control.is-invalid { background-image: none; }
 
@@ -139,11 +244,11 @@ button, input, select, textarea { font-family: inherit; }
   align-items: center;
   gap: 16px;
   padding: 20px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 12px;
 }
-.ia-doc-done { color: var(--brand-500); font-weight: 500; }
+.ia-doc-done { color: var(--brand-text); font-weight: 500; }
 .ia-decision { min-width: 260px; }
 
 /* Admin tabs in brand green */
@@ -152,7 +257,7 @@ button, input, select, textarea { font-family: inherit; }
 
 /* ---------- Listing form ---------- */
 .ia-form-section {
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 20px;
@@ -173,7 +278,7 @@ button, input, select, textarea { font-family: inherit; }
 .ia-map { height: 340px; width: 100%; border-radius: 10px; border: 1px solid var(--line); z-index: 0; }
 .ia-map-pin { background: none; border: none; outline: none; }
 .ia-map-pin:focus { outline: none; }
-.ia-map-pin i { font-size: 36px; color: var(--brand-500); text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); }
+.ia-map-pin i { font-size: 36px; color: var(--brand-text); text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); }
 
 /* Photo grid */
 .ia-photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
@@ -194,7 +299,7 @@ button, input, select, textarea { font-family: inherit; }
 .ia-photo-actions { position: absolute; bottom: 6px; right: 6px; display: flex; gap: 4px; }
 .ia-photo-add {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  border: 2px dashed var(--brand-200); color: var(--brand-500); cursor: pointer; background: var(--brand-50);
+  border: 2px dashed var(--brand-200); color: var(--brand-text); cursor: pointer; background: var(--brand-50);
 }
 .ia-photo-add:hover { border-color: var(--brand-400); }
 .ia-photo-add.disabled { cursor: wait; opacity: 0.7; }
@@ -202,7 +307,7 @@ button, input, select, textarea { font-family: inherit; }
 /* ---------- My listings ---------- */
 .ia-listing-row {
   display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
-  padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
 }
 .ia-listing-thumb {
   width: 120px; height: 90px; border-radius: 8px; overflow: hidden;
@@ -210,28 +315,34 @@ button, input, select, textarea { font-family: inherit; }
 }
 .ia-listing-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .ia-listing-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-.ia-price { color: var(--brand-500); font-weight: 700; }
+.ia-price { color: var(--brand-text); font-weight: 700; }
 .ia-badge-live { background: var(--brand-500); color: #fff; }
 
 /* Dashboard number tiles */
 .ia-stat {
   display: flex; flex-direction: column; padding: 16px;
-  background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
   color: var(--muted); text-decoration: none;
 }
 .ia-stat:hover { border-color: var(--brand-300); }
 .ia-stat-number { font-size: 28px; font-weight: 700; color: var(--ink); }
 
 /* ---------- Find a home ---------- */
+/* Small "Back to home" link above the page title */
+.ia-back-link {
+  display: inline-flex; align-items: center; margin-bottom: 6px;
+  font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none;
+}
+.ia-back-link:hover { color: var(--brand-text); }
 .ia-filters {
-  background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px;
   position: sticky; top: 90px;
 }
 .ia-results-map { height: 620px; width: 100%; border-radius: 12px; border: 1px solid var(--line); z-index: 0; }
 
 /* Listing card in the results */
 .ia-card {
-  display: block; height: 100%; background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  display: block; height: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
   overflow: hidden; color: var(--text); text-decoration: none; transition: box-shadow 0.15s, transform 0.15s;
 }
 .ia-card:hover { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); transform: translateY(-2px); color: var(--text); }
@@ -293,7 +404,7 @@ button, input, select, textarea { font-family: inherit; }
 .ia-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .ia-thumb.active { border-color: var(--brand-500); }
 
-.ia-side-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.ia-side-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
 .ia-fees { font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
 .ia-fees-total { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 2px; font-weight: 700; color: var(--ink); }
 .ia-avatar-lg { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
@@ -307,12 +418,12 @@ button, input, select, textarea { font-family: inherit; }
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 .ia-heart:hover { transform: scale(1.08); }
-.ia-heart.saved { color: var(--brand-500); }
+.ia-heart.saved { color: var(--brand-text); }
 
 /* ---------- Messages ---------- */
 .ia-inbox {
   display: flex; height: calc(100vh - 190px); min-height: 480px;
-  background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
 }
 .ia-inbox-list { width: 340px; flex-shrink: 0; border-right: 1px solid var(--line); overflow-y: auto; }
 .ia-inbox-chat { flex-grow: 1; display: flex; min-width: 0; }
@@ -358,19 +469,19 @@ button, input, select, textarea { font-family: inherit; }
 
 /* Accordion (About and FAQs on the home page) */
 .ia-section-tag {
-  display: inline-block; background: var(--brand-50); color: var(--brand-500);
+  display: inline-block; background: var(--brand-50); color: var(--brand-text);
   font-size: 13px; font-weight: 600; padding: 3px 12px; border-radius: 20px;
 }
 .ia-accordion { display: flex; flex-direction: column; gap: 10px; }
-.ia-accordion-item { border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.ia-accordion-item { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .ia-accordion-item.open { border-color: var(--brand-200); }
 .ia-accordion-question {
   width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px;
   background: none; border: none; padding: 14px 18px; text-align: left;
   font-weight: 600; color: var(--ink);
 }
-.ia-accordion-item.open .ia-accordion-question { color: var(--brand-500); }
-.ia-accordion-question i { color: var(--brand-500); flex-shrink: 0; }
+.ia-accordion-item.open .ia-accordion-question { color: var(--brand-text); }
+.ia-accordion-question i { color: var(--brand-text); flex-shrink: 0; }
 .ia-accordion-answer { padding: 0 18px 16px; color: var(--muted); line-height: 1.6; }
 #about, #faq { scroll-margin-top: 90px; }
 
@@ -390,14 +501,14 @@ button, input, select, textarea { font-family: inherit; }
   display: flex; align-items: center; justify-content: center; padding: 16px;
 }
 .ia-confirm-box {
-  background: #fff; border-radius: 14px; padding: 28px 24px 24px;
+  background: var(--surface); border-radius: 14px; padding: 28px 24px 24px;
   width: 100%; max-width: 420px; text-align: center;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
 }
 .ia-confirm-icon {
   width: 56px; height: 56px; border-radius: 50%;
   display: inline-flex; align-items: center; justify-content: center; font-size: 1.5rem;
-  background: var(--brand-50); color: var(--brand-500);
+  background: var(--brand-50); color: var(--brand-text);
 }
 .ia-confirm-icon.danger { background: #FBEAEA; color: var(--danger); }
 .ia-confirm-listing {
@@ -419,3 +530,22 @@ button, input, select, textarea { font-family: inherit; }
 .ia-share { border-top: 1px solid var(--line); padding-top: 14px; }
 .ia-btn-whatsapp { background: #25D366; border-color: #25D366; color: #fff; font-weight: 600; }
 .ia-btn-whatsapp:hover { background: #1EBE5A; border-color: #1EBE5A; color: #fff; }
+
+/* ---------- Dark mode fixes for white-on-photo pieces ---------- */
+[data-bs-theme="dark"] .ia-card-type { background: rgba(22, 32, 28, 0.92); color: var(--ink); }
+[data-bs-theme="dark"] .ia-heart { background: rgba(22, 32, 28, 0.95); color: var(--ink); }
+[data-bs-theme="dark"] .ia-heart.saved { color: var(--brand-text); }
+[data-bs-theme="dark"] .ia-gallery-btn { background: rgba(22, 32, 28, 0.9); color: var(--ink); }
+[data-bs-theme="dark"] .ia-confirm-icon.danger { background: #3A1C19; color: #F08A7E; }
+[data-bs-theme="dark"] .ia-card:hover { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
+[data-bs-theme="dark"] .ia-footer { background: #0F2A20; }
+[data-bs-theme="dark"] .ia-tabs .nav-link.active { background: #2A8560; }
+[data-bs-theme="dark"] .ia-price-pin span, [data-bs-theme="dark"] .ia-cluster span { background: #2A8560; }
+
+/* ---------- My profile ---------- */
+.ia-profile { max-width: 1080px; }
+.ia-profile-photo { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.ia-profile-initials {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #1F6F50; color: #fff; font-size: 28px; font-weight: 600;
+}

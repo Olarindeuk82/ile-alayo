@@ -29,6 +29,7 @@ import ComingSoon from './pages/ComingSoon'
 import NotFound from './pages/NotFound'
 import Terms from './pages/Terms'
 import Privacy from './pages/Privacy'
+import Profile from './pages/Profile'
 
 const cookies = new Cookies()
 
@@ -86,6 +87,11 @@ const App = () => {
         <Route path='/listings/:id' element={<ListingDetails />} />
         <Route path='/terms' element={<Terms />} />
         <Route path='/privacy' element={<Privacy />} />
+
+        {/* everyone who is logged in */}
+        <Route element={<Authguard />}>
+          <Route path='/profile' element={<Profile />} />
+        </Route>
 
         {/* renters only */}
         <Route element={<Authguard allowedRoles={["renter"]} />}>

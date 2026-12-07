@@ -71,3 +71,13 @@ export const listingSchema = yup.object({
     latitude: yup.number().typeError("Drop a pin on the map").required("Drop a pin on the map"),
     longitude: yup.number().typeError("Drop a pin on the map").required("Drop a pin on the map")
 })
+
+// Profile page: same rules as onboarding (landlords must keep a phone number)
+export const profileSchema = (isLandlord) => onboardingSchema(isLandlord)
+
+// Profile page: change password while logged in
+export const changePasswordSchema = yup.object({
+    currentPassword: yup.string().required("Enter your current password"),
+    newPassword: yup.string().required("Enter a new password").matches(PASSWORD_RULE, "Password must be at least 8 characters with a letter and a number"),
+    confirmPassword: yup.string().oneOf([yup.ref("newPassword")], "Passwords do not match").required("Confirm your new password")
+})

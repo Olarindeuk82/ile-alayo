@@ -369,6 +369,129 @@ const completeOnboarding = async (req, res) => {
     }
 }
 
+// ---------- PROFILE PAGE ----------
+
+// Update name, phone and photo. Email can't be changed here.
+// photo: a new photo as a base64 string (optional)
+// removePhoto: true to delete the current photo
+const updateProfile = async (req, res) => {
+    const { firstname, lastname, phone, photo, removePhoto } = req.body
+    try {
+        const user = req.user
+
+        if (!firstname || firstname.trim().length < 2 || !lastname || lastname.trim().length < 2) {
+            return res.status(400).send({
+                message: "Firstname and lastname need at least 2 characters"
+            })
+        }
+        if (user.role == "landlord" && !phone) {
+            return res.status(400).send({
+                message: "Landlords need a phone number"
+            })
+        }
+        // Nigerian number like 08012345678 or +2348012345678
+        if (phone && !/^(\+234|0)[789][01]\d{8}$/.test(phone)) {
+            return res.status(400).send({
+                message: "Enter a valid Nigerian phone number, e.g. 08012345678"
+            })
+        }
+
+        user.firstname = firstname.trim()
+        user.lastname = lastname.trim()
+        user.phone = phone || ""
+
+        // The id of the old photo on Cloudinary, so we can delete it after a change
+        let oldPhotoId = ""
+        if (user.photo && user.photo.public_id) {
+            oldPhotoId = user.photo.public_id
+        }
+
+        if (photo) {
+            // New photo: upload it
+            const image = await cloudinary.uploader.upload(photo, {
+                resource_type: "image",
+                folder: "ile-alayo/avatars"
+            })
+            user.photo = {
+                public_id: image.public_id,
+                secure_url: image.secure_url
+            }
+        } else if (removePhoto) {
+            // No photo any more
+            user.photo = undefined
+        }
+
+        await user.save()
+
+        // Delete the old photo from Cloudinary if it was replaced or removed.
+        // If this fails we only log it: the profile is already saved.
+        if (oldPhotoId && (photo || removePhoto)) {
+            try {
+                await cloudinary.uploader.destroy(oldPhotoId)
+            } catch (error) {
+                console.log(error);
+            }
+        }
+
+        res.status(200).send({
+            message: "Profile updated",
+            data: userData(user)
+        })
+    } catch (error) {
+        console.log(error);
+        res.status(400).send({
+            message: "Could not update your profile"
+        })
+    }
+}
+
+// Change password while logged in: needs the current password first
+const changePassword = async (req, res) => {
+    const { currentPassword, newPassword } = req.body
+    try {
+        if (!currentPassword || !newPassword) {
+            return res.status(400).send({
+                message: "Enter your current and new password"
+            })
+        }
+        if (!isStrongPassword(newPassword)) {
+            return res.status(400).send({
+                message: "Password must be at least 8 characters with a letter and a number"
+            })
+        }
+
+        // req.user doesn't include the password, so load it
+        const user = await UserModel.findById(req.user._id).select("+password")
+
+        const isMatch = await bcryptjs.compare(currentPassword, user.password)
+        if (!isMatch) {
+            return res.status(400).send({
+                message: "Your current password is not correct"
+            })
+        }
+
+        const isSame = await bcryptjs.compare(newPassword, user.password)
+        if (isSame) {
+            return res.status(400).send({
+                message: "Choose a password you haven't used here before"
+            })
+        }
+
+        const saltround = await bcryptjs.genSalt(10)
+        user.password = await bcryptjs.hash(newPassword, saltround)
+        await user.save()
+
+        res.status(200).send({
+            message: "Password changed"
+        })
+    } catch (error) {
+        console.log(error);
+        res.status(400).send({
+            message: "Could not change your password"
+        })
+    }
+}
+
 module.exports = {
     registerUser,
     verifyEmail,
@@ -378,5 +501,7 @@ module.exports = {
     forgotPassword,
     resetPassword,
     completeOnboarding,
+    updateProfile,
+    changePassword,
     userData
 }

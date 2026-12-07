@@ -8,7 +8,9 @@ const {
     getMe,
     forgotPassword,
     resetPassword,
-    completeOnboarding
+    completeOnboarding,
+    updateProfile,
+    changePassword
 } = require("../controllers/user.controller");
 const { verifyAuth } = require("../middleware/auth.middleware");
 const router = express.Router();
@@ -30,5 +32,9 @@ router.post("/forgot-password", limitTries, forgotPassword)
 router.post("/reset-password", limitTries, resetPassword)
 
 router.post("/onboarding", verifyAuth, completeOnboarding)
+
+// Profile page
+router.put("/profile", verifyAuth, updateProfile)
+router.put("/change-password", limitTries, verifyAuth, changePassword)
 
 module.exports = router

@@ -25,6 +25,8 @@
   --canvas: #F7F8F7;
   --warning: #D4952B;
   --danger: #C0392B;
+  --surface: #FFFFFF;     /* cards, boxes, navbar */
+  --brand-text: #1F6F50;  /* green text and icons (lighter green in dark mode) */
 
   /* Font for the whole app */
   --bs-body-font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -77,3 +79,76 @@
   background-color: #1F6F50;
   border-color: #1F6F50;
 }
+
+/* =========================================================
+   DARK MODE
+   The navbar's sun/moon button puts data-bs-theme="dark" on <html>.
+   Bootstrap changes its own parts, and the lines below change ours.
+   ========================================================= */
+[data-bs-theme="dark"] {
+  /* Brand green: the light tints become dark tints */
+  --brand-50: #173328;
+  --brand-100: #1E4234;
+  --brand-200: #2B5A47;
+  --brand-500: #2A8560;   /* buttons: white text still easy to read */
+  --brand-800: #CFE7DB;   /* was dark text on light green, now light text on dark green */
+  --brand-900: #E8F3EE;
+  --brand-text: #74BA9A;  /* green text and icons on dark backgrounds */
+
+  /* Neutrals */
+  --ink: #F2F7F4;
+  --text: #DCE6E0;
+  --muted: #A7B7AE;
+  --line: #26332D;
+  --canvas: #0B110F;
+  --surface: #16201C;
+
+  /* Bootstrap */
+  --bs-body-bg: #0F1513;
+  --bs-body-bg-rgb: 15, 21, 19;
+  --bs-body-color: #DCE6E0;
+  --bs-heading-color: #F2F7F4;
+  --bs-secondary-color: #A7B7AE;
+  --bs-secondary-bg: #1A2420;
+  --bs-tertiary-bg: #16201C;
+  --bs-border-color: #26332D;
+  --bs-primary: #2A8560;
+  --bs-primary-rgb: 42, 133, 96;
+  --bs-success: #2A8560;
+  --bs-success-rgb: 42, 133, 96;
+  --bs-link-color: #74BA9A;
+  --bs-link-color-rgb: 116, 186, 154;
+  --bs-link-hover-color: #A8D5C0;
+  --bs-link-hover-color-rgb: 168, 213, 192;
+  --bs-light-rgb: 26, 36, 32;
+  color-scheme: dark;
+}
+
+[data-bs-theme="dark"] .btn-primary {
+  --bs-btn-bg: #2A8560;
+  --bs-btn-border-color: #2A8560;
+  --bs-btn-hover-bg: #1F6F50;
+  --bs-btn-hover-border-color: #1F6F50;
+  --bs-btn-active-bg: #1A5E44;
+  --bs-btn-disabled-bg: #2A8560;
+  --bs-btn-disabled-border-color: #2A8560;
+}
+
+[data-bs-theme="dark"] .btn-outline-primary {
+  --bs-btn-color: #74BA9A;
+  --bs-btn-border-color: #74BA9A;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #2A8560;
+  --bs-btn-hover-border-color: #2A8560;
+}
+
+/* Green text helpers stay readable on dark */
+[data-bs-theme="dark"] .text-primary,
+[data-bs-theme="dark"] .text-success { color: #74BA9A !important; }
+
+/* Bootstrap "light" pieces would stay bright, so make them dark */
+[data-bs-theme="dark"] .bg-light,
+[data-bs-theme="dark"] .text-bg-light { background-color: #1F2B26 !important; color: #DCE6E0 !important; }
+[data-bs-theme="dark"] .text-dark { color: #F2F7F4 !important; }
+[data-bs-theme="dark"] .btn-light { --bs-btn-bg: #1F2B26; --bs-btn-border-color: #26332D; --bs-btn-color: #DCE6E0; --bs-btn-hover-bg: #26332D; --bs-btn-hover-color: #fff; }
+[data-bs-theme="dark"] .btn-outline-dark { --bs-btn-color: #DCE6E0; --bs-btn-border-color: #3A4A43; --bs-btn-hover-bg: #DCE6E0; --bs-btn-hover-color: #111; }

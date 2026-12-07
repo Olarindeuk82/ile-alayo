@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { PHOTO_SIZE, smallPhoto } from '../utils/images'
 import axios from 'axios'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { MapContainer, useMap } from 'react-leaflet'
 import L from 'leaflet'
 import { MarkerClusterGroup } from 'leaflet.markercluster'
@@ -236,6 +236,10 @@ const FindHome = () => {
             {/* ===== TOP: title, list/map switch ===== */}
             <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
                 <div>
+                    {/* BACK TO HOME: the logo also goes home, but not everyone knows that */}
+                    <Link to="/" className="ia-back-link">
+                        <i className="bi bi-arrow-left me-1"></i>Back to home
+                    </Link>
                     <h1 className="h3 mb-0">Find a home</h1>
                     <div className="small text-secondary">
                         {loading ? "Searching..." : `${total} home${total == 1 ? "" : "s"} found`}

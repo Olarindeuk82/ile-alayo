@@ -7,6 +7,18 @@
     <meta name="description" content="Rent verified apartments across Nigeria. See the full cost upfront, search on a map and chat with verified landlords." />
     <meta name="theme-color" content="#1F6F50" />
 
+    <!-- Light / dark mode: set it before the page draws, so it doesn't flash white.
+         Same rule as src/utils/theme.js: saved choice first, otherwise the device setting. -->
+    <script>
+      try {
+        var savedTheme = localStorage.getItem("ia_theme");
+        if (savedTheme != "light" && savedTheme != "dark") {
+          savedTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-bs-theme", savedTheme);
+      } catch (e) {}
+    </script>
+
     <!-- Poppins font -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
