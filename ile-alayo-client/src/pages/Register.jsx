@@ -52,7 +52,7 @@ const Register = () => {
                 }
             } catch (error) {
                 console.log(error);
-                // Show the backend's message (e.g. "Account already exists") if there is one
+                // Show the backend's message (like "Account already exists") if there is one
                 formik.setStatus(error.response?.data?.message || "Error creating account, check your connection")
             }
         },

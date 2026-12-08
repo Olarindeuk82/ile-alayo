@@ -6,9 +6,6 @@ import Cookies from 'universal-cookie'
 
 const cookies = new Cookies()
 
-// Shared by every page that shows a heart (Find a home, listing details, Saved homes).
-// isSaved(id)    -> true if this renter saved the home
-// toggleSave(id) -> saves or un-saves it. Sends guests to log in first.
 export const useFavourites = () => {
     const user = useSelector(state => state.user)
     const navigate = useNavigate()

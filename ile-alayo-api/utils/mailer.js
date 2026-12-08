@@ -17,8 +17,8 @@ const APP_URL = process.env.CLIENT_URL || "#";
 const GREEN = "#1F6F50";
 
 // The logo in emails is loaded from Cloudinary, because email apps like Gmail
-// can't load pictures from localhost. Run "npm run upload-logo" once to put it there.
-// If Cloudinary isn't set up, we fall back to the logo on the React app.
+// can't load pictures from localhost. "npm run upload-logo" puts it there (run once).
+// fallback to the logo on the React app if Cloudinary isn't set up
 let LOGO_URL = `${APP_URL}/brand/ile-alayo-logo-h96.png`
 if (process.env.CLOUD_API_NAME) {
     LOGO_URL = `https://res.cloudinary.com/${process.env.CLOUD_API_NAME}/image/upload/ile-alayo/brand/email-logo.png`
@@ -75,9 +75,9 @@ const emailLayout = (heading, message, buttonText, buttonLink) => {
 </html>`;
 }
 
-// Send an email. We wait for it to finish because on Vercel the function
+// send an email - await it because on Vercel the function
 // can be paused as soon as the response is sent, which would cut the email off.
-// If sending fails we only log it, so the user's request still succeeds.
+// if sending fails just log it, so the user's request still succeeds
 const sendMail = async (to, subject, html) => {
     let mailOptions = {
         from: `"${APP_NAME}" <${process.env.APP_MAIL}>`,

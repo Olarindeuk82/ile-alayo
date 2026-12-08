@@ -6,7 +6,7 @@ import { formatNaira, perPeriod } from "../utils/constants"
 const ShareButtons = ({ listing }) => {
   const [copied, setcopied] = useState(false)
 
-  // The address of this page, e.g. https://ile-alayo.vercel.app/listings/6750ab...
+  // The address of this page, like https://ile-alayo.vercel.app/listings/6750ab...
   const link = window.location.origin + "/listings/" + listing._id
 
   // The message that goes with the link

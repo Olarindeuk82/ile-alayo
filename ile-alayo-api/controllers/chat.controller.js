@@ -4,23 +4,23 @@ const MessageModel = require("../models/message.model");
 const ListingModel = require("../models/listing.model");
 const pusher = require("../utils/pusher")
 const { sendNewMessageEmail } = require("../utils/mailer")
-// On Vercel, waitUntil keeps the function alive until the background email is sent.
-// On your PC it simply lets the email run in the background.
+//  "waitUntil' keeps the function alive until the background email is sent(on vercel).
+
 const { waitUntil } = require("@vercel/functions")
 
 const MAX_LENGTH = 2000
-const EMAIL_GAP_MINUTES = 30 // email someone about new messages at most once every 30 minutes per chat
+const EMAIL_GAP_MINUTES = 30 
 
-// ---------- small helpers ----------
 
-// Is this user the renter or the landlord in this conversation?
+
+//user identity
 const roleInChat = (conversation, userId) => {
     if (String(conversation.renter._id || conversation.renter) == String(userId)) return "renter"
     if (String(conversation.landlord._id || conversation.landlord) == String(userId)) return "landlord"
     return null
 }
 
-// The other person's details. Phone numbers are only shared inside a chat.
+// The other person's details shared in a chat
 const personInfo = (person) => {
     if (!person) return null
     return {
@@ -34,7 +34,7 @@ const personInfo = (person) => {
 }
 
 // Emails the other person about a new message,
-// but only if we haven't emailed them about this chat in the last 30 minutes.
+// but only if function hasn't eialmed them about this chat in the last 30 minutes.
 const emailIfDue = async (conversationId, senderRole, senderName) => {
     try {
         const lastEmailField = senderRole == "renter" ? "landlordLastEmailAt" : "renterLastEmailAt"
@@ -51,7 +51,7 @@ const emailIfDue = async (conversationId, senderRole, senderName) => {
         const receiver = senderRole == "renter" ? full.landlord : full.renter
         await sendNewMessageEmail(receiver, senderName, full.listing ? full.listing.title : "a home", conversationId)
 
-        // Remember when we emailed, so we don't email again within 30 minutes
+        //  when email is sent, so none is sent  again within 30 minutes
         await ConversationModel.updateOne({ _id: conversationId }, { [lastEmailField]: new Date() })
     } catch (error) {
         // A failed email should never stop the message from being sent
@@ -67,7 +67,7 @@ const saveAndDeliver = async (conversation, sender, text) => {
         text: text
     })
 
-    // Update the conversation preview, and add 1 to the other person's unread count
+    // Update the conversation preview, and add 1 to the other person's unread count(reads count)
     const senderRole = roleInChat(conversation, sender._id)
     conversation.lastMessageAt = message.createdAt
     conversation.lastMessageText = text.slice(0, 120)
@@ -88,7 +88,7 @@ const saveAndDeliver = async (conversation, sender, text) => {
         createdAt: message.createdAt
     }
 
-    // LIVE: Pusher pushes the message to anyone with the chat open,
+    // LIVE: Pusher pushes the message to anyone with the chat opened,
     // and pings the receiver's inbox so their unread badge updates.
     if (pusher) {
         try {
@@ -113,7 +113,7 @@ const checkText = (text) => {
     return ""
 }
 
-// ---------- controllers ----------
+// controllers 
 
 // A renter messages a landlord from a listing page.
 // The first message starts the conversation; after that it's added to the same chat.
@@ -163,7 +163,7 @@ const startConversation = async (req, res) => {
     }
 }
 
-// The inbox: all my conversations, latest first
+// inbox - all conversations for the logged-in user, latest first
 const getConversations = async (req, res) => {
     try {
         const myId = req.user._id
@@ -245,7 +245,7 @@ const getUnreadCount = async (req, res) => {
 }
 
 // One chat: the messages, the other person, and the home.
-// Opening it marks my messages as read.
+// opening a chat marks its messages as read
 const getConversation = async (req, res) => {
     const { id } = req.params
     try {
@@ -289,7 +289,7 @@ const getConversation = async (req, res) => {
             })
         }
 
-        // Mark everything sent to me as read
+        // mark everything sent to this user as read
         const other = myRole == "renter" ? conversation.landlord : conversation.renter
         await MessageModel.updateMany(
             { conversation: conversation._id, sender: other._id, readAt: null },

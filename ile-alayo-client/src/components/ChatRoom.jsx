@@ -22,7 +22,7 @@ const messageTime = (date) => {
 // onActivity() tells the inbox list to refresh (new message sent or read).
 const ChatRoom = ({ conversationId, onActivity }) => {
     const user = useSelector(state => state.user)
-    const [chat, setchat] = useState(null)          // other person, listing, my role
+    const [chat, setchat] = useState(null)          // other person, listing, role
     const [messages, setmessages] = useState([])
     const [loading, setloading] = useState(true)
     const [error, seterror] = useState("")
@@ -70,7 +70,7 @@ const ChatRoom = ({ conversationId, onActivity }) => {
 
         const onNewMessage = async (newMessage) => {
             addMessage(newMessage)
-            // It's from the other person and I'm looking at it, so mark it read
+            // from the other person and chat is open, so mark it read
             if (String(newMessage.sender) != String(user.id)) {
                 try {
                     await axios.post(`${import.meta.env.VITE_BASE_URL}/conversations/${conversationId}/read`, {}, authHeader)
@@ -149,7 +149,7 @@ const ChatRoom = ({ conversationId, onActivity }) => {
 
     return (
         <div className="ia-chat">
-            {/* ===== TOP: who and which home ===== */}
+            {/* TOP: who and which home */}
             <div className="ia-chat-head">
                 <Link to="/messages" className="btn btn-sm btn-light d-lg-none me-1" aria-label="Back to inbox">
                     <i className="bi bi-arrow-left"></i>
@@ -194,7 +194,7 @@ const ChatRoom = ({ conversationId, onActivity }) => {
                 </div>
             )}
 
-            {/* ===== MESSAGES ===== */}
+            {/* MESSAGES */}
             <div className="ia-chat-body">
                 {messages.length == 0 && <div className="text-center text-secondary small py-4">No messages yet. Say hello!</div>}
                 {messages.map((message) => {
@@ -211,7 +211,7 @@ const ChatRoom = ({ conversationId, onActivity }) => {
                 <div ref={bottomRef}></div>
             </div>
 
-            {/* ===== TYPE A MESSAGE ===== */}
+            {/* TYPE A MESSAGE */}
             <form className="ia-chat-input" onSubmit={send}>
                 {error && <div className="small text-danger w-100 mb-1">{error}</div>}
                 {!user.emailVerified ? (

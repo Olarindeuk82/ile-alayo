@@ -3,7 +3,7 @@ import { MapContainer, Marker, useMapEvents } from 'react-leaflet'
 import L from 'leaflet'
 import MapTiles from './MapTiles'
 
-// Our own green pin (Leaflet's default blue pin image doesn't load with Vite)
+// custom green pin (Leaflet's default blue pin image doesn't load with Vite)
 const greenPin = L.divIcon({
     className: "ia-map-pin",
     html: '<i class="bi bi-geo-alt-fill"></i>',
@@ -35,7 +35,7 @@ const searchPlace = async (text) => {
         console.log("OpenStreetMap search failed, trying Photon", error);
     }
 
-    // Photon has no "Nigeria only" option, so we ask for 10 results and keep the first one in Nigeria
+    // Photon has no "Nigeria only" option - get 10 results and keep the first one in Nigeria
     const url = `https://photon.komoot.io/api/?limit=10&lat=6.5244&lon=3.3792&q=${encodeURIComponent(text)}`
     const data = await fetchWithTimeout(url)
     for (let i = 0; i < data.features.length; i++) {

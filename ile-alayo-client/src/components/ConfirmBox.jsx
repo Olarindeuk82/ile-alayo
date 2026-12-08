@@ -3,9 +3,8 @@ import { PHOTO_SIZE, smallPhoto } from "../utils/images"
 
 // A pop-up that asks "Are you sure?" before something big happens, like deleting a listing.
 // It shows the home's photo and title so the landlord can see exactly which one it is.
-//
 // listing:     the home this is about (for the photo and title)
-// icon:        a Bootstrap icon name, e.g. "bi-trash"
+// icon:        a Bootstrap icon name, like "bi-trash"
 // danger:      true makes the icon and main button red
 // onConfirm:   runs when the main button is clicked
 // onCancel:    runs when "Keep it" is clicked, the dark background is clicked, or Esc is pressed

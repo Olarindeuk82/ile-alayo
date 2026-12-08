@@ -39,7 +39,7 @@ const verifyAuth = async (req, res, next) => {
     }
 };
 
-// Only lets the listed roles through, e.g. checkRole("landlord") or checkRole("landlord", "admin")
+// Only lets the listed roles through, like checkRole("landlord") or checkRole("landlord", "admin")
 const checkRole = (...allowedRoles) => {
     return (req, res, next) => {
         if (!allowedRoles.includes(req.user.role)) {

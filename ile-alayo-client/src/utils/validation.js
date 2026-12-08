@@ -52,7 +52,7 @@ export const listingSchema = yup.object({
             then: (rule) => rule.min(10000, "Enter the yearly rent in Naira"),
             otherwise: (rule) => rule.min(1000, "Enter at least ₦1,000")
         }),
-    // Only asked for when rent isn't yearly, e.g. "minimum 2 weeks"
+    // Only asked for when rent isn't yearly, like "minimum 2 weeks"
     minStay: yup.number().typeError("Numbers only")
         .when("rentPeriod", {
             is: "year",

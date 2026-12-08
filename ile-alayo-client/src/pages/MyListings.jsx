@@ -43,7 +43,7 @@ const MyListings = () => {
     const [loading, setloading] = useState(true)
     const [busyId, setbusyId] = useState("")
     const [error, seterror] = useState("")
-    // Message sent from the form page after saving, e.g. "Your listing is live"
+    // Message sent from the form page after saving, like "Your listing is live"
     const [success, setsuccess] = useState(location.state?.message || "")
     // The "Are you sure?" box. null when closed, otherwise { type: "delete" or "rented", listing }
     const [confirmBox, setconfirmBox] = useState(null)
@@ -227,7 +227,7 @@ const MyListings = () => {
                 )
             })}
 
-            {/* ===== "ARE YOU SURE?" BOX ===== */}
+            {/* "ARE YOU SURE?" BOX */}
             {confirmBox && confirmBox.type == "delete" && (
                 <ConfirmBox
                     listing={confirmBox.listing}

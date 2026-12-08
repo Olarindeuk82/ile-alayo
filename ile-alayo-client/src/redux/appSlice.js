@@ -19,7 +19,7 @@ export const saveUserState = (state) => {
             user: state.user
         }))
     } catch {
-        // storage unavailable — ignore
+
     }
 }
 

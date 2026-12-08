@@ -33,7 +33,7 @@ const Messages = () => {
         setloading(false)
     }
 
-    // Load the inbox, and refresh it whenever someone messages me
+    // load the inbox, refresh it when a new message comes in
     useEffect(() => {
         loadConversations()
 
@@ -53,7 +53,7 @@ const Messages = () => {
 
         return () => {
             clearInterval(timer)
-            // Only remove our own listener; the navbar uses the same channel
+            // only remove this listener; the navbar uses the same channel
             if (channel) channel.unbind("inbox-update", onInboxUpdate)
         }
     }, [])
@@ -63,7 +63,7 @@ const Messages = () => {
             <h1 className={`h3 mb-3 ${id ? "d-none d-lg-block" : ""}`}>Messages</h1>
 
             <div className="ia-inbox">
-                {/* ===== LEFT: list of chats (hidden on phones while a chat is open) ===== */}
+                {/* LEFT: list of chats (hidden on phones while a chat is open) */}
                 <div className={`ia-inbox-list ${id ? "d-none d-lg-block" : ""}`}>
                     {error && <div className="alert alert-danger m-2 py-2 small">{error}</div>}
                     {loading && <div className="text-center py-5"><div className="spinner-border text-success"></div></div>}
@@ -111,7 +111,7 @@ const Messages = () => {
                     })}
                 </div>
 
-                {/* ===== RIGHT: the open chat ===== */}
+                {/* RIGHT: the open chat */}
                 <div className={`ia-inbox-chat ${id ? "" : "d-none d-lg-flex"}`}>
                     {id ? (
                         // "key" gives each chat a fresh start when you switch between them

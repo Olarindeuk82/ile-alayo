@@ -1,8 +1,6 @@
-/* =========================================================
-   Ilé Aláyọ̀ colours (forest green)
+/* Ilé Aláyọ̀ colours (forest green)
    Bootstrap is loaded first in main.jsx, then this file
-   changes its colours to ours.
-   ========================================================= */
+   overrides its colours. */
 
 :root {
   /* Brand green, light to dark */
@@ -31,7 +29,7 @@
   /* Font for the whole app */
   --bs-body-font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
-  /* Tell Bootstrap to use our colours */
+  /* Bootstrap uses the brand colours */
   --bs-primary: #1F6F50;
   --bs-primary-rgb: 31, 111, 80;
   --bs-success: #1F6F50;
@@ -80,11 +78,9 @@
   border-color: #1F6F50;
 }
 
-/* =========================================================
-   DARK MODE
+/* DARK MODE
    The navbar's sun/moon button puts data-bs-theme="dark" on <html>.
-   Bootstrap changes its own parts, and the lines below change ours.
-   ========================================================= */
+   Bootstrap changes its own parts, the lines below handle the rest. */
 [data-bs-theme="dark"] {
   /* Brand green: the light tints become dark tints */
   --brand-50: #173328;
@@ -142,7 +138,6 @@
   --bs-btn-hover-border-color: #2A8560;
 }
 
-/* Green text helpers stay readable on dark */
 [data-bs-theme="dark"] .text-primary,
 [data-bs-theme="dark"] .text-success { color: #74BA9A !important; }
 
@@ -153,7 +148,6 @@
 [data-bs-theme="dark"] .btn-light { --bs-btn-bg: #1F2B26; --bs-btn-border-color: #26332D; --bs-btn-color: #DCE6E0; --bs-btn-hover-bg: #26332D; --bs-btn-hover-color: #fff; }
 [data-bs-theme="dark"] .btn-outline-dark { --bs-btn-color: #DCE6E0; --bs-btn-border-color: #3A4A43; --bs-btn-hover-bg: #DCE6E0; --bs-btn-hover-color: #111; }
 
-/* Grey helper text: Bootstrap's grey is too faint on dark backgrounds */
 [data-bs-theme="dark"] .text-secondary,
 [data-bs-theme="dark"] .text-muted { color: #A7B7AE !important; }
 [data-bs-theme="dark"] .btn-outline-secondary {

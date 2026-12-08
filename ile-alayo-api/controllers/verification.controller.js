@@ -13,16 +13,14 @@ cloudinary.config({
 // and must be under about 4MB once turned into base64 text
 const MAX_FILE_LENGTH = 4 * 1024 * 1024
 
-// ======================================================
 // LANDLORD SIDE
-// ======================================================
 
 // Shows the landlord which documents they have already uploaded
 const getMyVerification = async (req, res) => {
     try {
         const user = await UserModel.findById(req.user._id).select("+verificationDocs")
 
-        // We only send the kind and date, never the file link itself
+        // only kind and date are sent, never the file link
         let docs = []
         for (let i = 0; i < user.verificationDocs.length; i++) {
             docs.push({
@@ -85,7 +83,7 @@ const uploadDocument = async (req, res) => {
         }
 
         // type "authenticated" keeps the file PRIVATE on Cloudinary.
-        // Nobody can open it without a signed link from our API.
+        // file can only be opened with a signed link from the API
         const uploaded = await cloudinary.uploader.upload(file, {
             resource_type: "image",
             type: "authenticated",
@@ -174,9 +172,7 @@ const submitVerification = async (req, res) => {
     }
 }
 
-// ======================================================
 // ADMIN SIDE
-// ======================================================
 
 // Lists landlords by status: pending (default), approved or rejected
 const getLandlords = async (req, res) => {

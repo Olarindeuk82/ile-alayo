@@ -1,6 +1,6 @@
 import React from 'react'
 
-// Placeholder for screens we build in the next steps
+// placeholder for screens not built yet
 const ComingSoon = ({ title, icon = "bi-hammer", text = "This screen is coming in the next build step." }) => {
     return (
         <div className="container py-5 text-center">

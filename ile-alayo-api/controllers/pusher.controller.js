@@ -1,10 +1,10 @@
 const pusher = require("../utils/pusher")
 const ConversationModel = require("../models/conversation.model")
 
-// Before a browser can listen to a private channel, Pusher asks us if it's allowed.
+// pusher calls this before a browser can join a private channel
 // Users may only listen to:
-//   private-user-<their id>            (their own inbox)
-//   private-conversation-<chat id>     (chats they are part of)
+//   private-user-<their id> (their own inbox)
+//   private-conversation-<chat id> (chats they are part of)
 const authorizeChannel = async (req, res) => {
     const socketId = req.body.socket_id
     const channel = req.body.channel_name

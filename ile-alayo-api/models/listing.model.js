@@ -15,7 +15,7 @@ const ListingSchema = new mongoose.Schema({
     // Money is in Naira. "rent" is the price for one rent period (a year, month, week or night).
     rent: { type: Number, required: true },
     rentPeriod: { type: String, enum: ["year", "month", "week", "night"], default: "year" },
-    // The fewest periods a renter can book, e.g. 2 (weeks). Always 1 for yearly rent.
+    // The fewest periods a renter can book, like 2 (weeks). Always 1 for yearly rent.
     minStay: { type: Number, default: 1 },
     // The rent worked out for a whole year, so homes with different periods can be
     // searched and sorted fairly (worked out before saving)
@@ -33,9 +33,9 @@ const ListingSchema = new mongoose.Schema({
     bedrooms: { type: Number, required: true },
     bathrooms: { type: Number, default: 1 },
 
-    state: { type: String, required: true },   // e.g. Lagos
-    city: { type: String, required: true },    // e.g. Lekki
-    area: { type: String, required: true },    // e.g. Lekki Phase 1
+    state: { type: String, required: true },   // like Lagos
+    city: { type: String, required: true },    // like Lekki
+    area: { type: String, required: true },    // like Lekki Phase 1
 
     // The real address and pin are hidden until a renter starts a chat
     address: { type: String, select: false },
@@ -54,7 +54,7 @@ const ListingSchema = new mongoose.Schema({
     rentedAt: { type: Date },               // when the landlord marked it as rented
     publishedAt: { type: Date },
     lastConfirmedAt: { type: Date },        // the 14 day countdown starts from here
-    reminderSentAt: { type: Date },         // when we last emailed "is it still available?"
+    reminderSentAt: { type: Date },         // last "is it still available?" email
     hiddenReason: { type: String },
 
     reportsCount: { type: Number, default: 0 },
@@ -75,7 +75,7 @@ ListingSchema.pre("save", function () {
 
     this.yearlyRent = this.rent * PERIODS_IN_A_YEAR[this.rentPeriod]
 
-    // The first payment covers the minimum stay, e.g. 2 weeks x ₦150,000
+    // The first payment covers the minimum stay, like 2 weeks x ₦150,000
     let total = this.rent * this.minStay
     total = total + this.fees.caution
     total = total + this.fees.agreement

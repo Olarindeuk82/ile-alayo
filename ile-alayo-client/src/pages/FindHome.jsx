@@ -10,7 +10,7 @@ import ListingCard from '../components/ListingCard'
 import { NIGERIAN_STATES, PROPERTY_TYPES, RENT_PERIODS, formatNaira, perPeriod, shortNaira, shortPeriod } from '../utils/constants'
 import { useFavourites } from '../utils/useFavourites'
 
-// Green price tag used as a map pin, e.g. "₦1.5m" (yearly) or "₦50k/wk" (weekly)
+// Green price tag used as a map pin, like "₦1.5m" (yearly) or "₦50k/wk" (weekly)
 const priceTag = (rent, period) => {
     return L.divIcon({
         className: "ia-price-pin",
@@ -20,7 +20,7 @@ const priceTag = (rent, period) => {
 }
 
 // The small card that opens when a price tag is clicked.
-// We build it with plain HTML elements because it lives inside Leaflet, not React.
+// plain HTML elements because it lives inside Leaflet, not React
 // (textContent is used for the landlord's text, so it's always shown as plain text.)
 const makePopup = (listing, navigate) => {
     const box = document.createElement("div")
@@ -110,7 +110,7 @@ const ClusteredPins = ({ listings, navigate }) => {
 const FindHome = () => {
     const navigate = useNavigate()
     const { isSaved, toggleSave } = useFavourites()
-    // The filters live in the address (e.g. /listings?state=Lagos&type=flat),
+    // The filters live in the address (like /listings?state=Lagos&type=flat),
     // so the home page search works and people can share or bookmark a search.
     const [searchParams, setSearchParams] = useSearchParams()
     const view = searchParams.get("view") || "list"   // "list" or "map"
@@ -163,7 +163,7 @@ const FindHome = () => {
         loadListings()
     }, [searchParams])
 
-    // Keep the boxes in step when the address changes (e.g. the Back button)
+    // Keep the boxes in step when the address changes (like the Back button)
     useEffect(() => {
         setfilters({
             state: searchParams.get("state") || "",
@@ -233,7 +233,7 @@ const FindHome = () => {
 
     return (
         <div className="container py-4">
-            {/* ===== TOP: title, list/map switch ===== */}
+            {/* TOP: title, list/map switch */}
             <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
                 <div>
                     {/* BACK TO HOME: the logo also goes home, but not everyone knows that */}
@@ -262,7 +262,7 @@ const FindHome = () => {
             </div>
 
             <div className="row g-4">
-                {/* ===== FILTERS (left side on computers, fold-away on phones) ===== */}
+                {/* FILTERS (left side on computers, fold-away on phones) */}
                 <div className={`col-lg-3 ${showFilters ? "" : "d-none d-lg-block"}`}>
                     <form className="ia-filters" onSubmit={applyFilters}>
                         <div className="mb-3">
@@ -336,7 +336,7 @@ const FindHome = () => {
                     </form>
                 </div>
 
-                {/* ===== RESULTS ===== */}
+                {/* RESULTS */}
                 <div className="col-lg-9">
                     {error && <div className="alert alert-danger">{error}</div>}
 

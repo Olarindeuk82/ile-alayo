@@ -8,7 +8,7 @@ export const readAsBase64 = (file) => {
     })
 }
 
-// Phone photos are often 4–8MB, too big to upload.
+// Phone photos are often 4 to 8MB, too big to upload.
 // This shrinks an image so its longest side is at most 1600px,
 // and returns it as a base64 JPEG (usually under 500KB). Text on an ID stays readable.
 export const shrinkImage = async (file) => {

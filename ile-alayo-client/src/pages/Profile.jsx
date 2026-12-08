@@ -38,7 +38,7 @@ const Profile = () => {
     if (isLandlord) roleLabel = "Landlord"
     if (user.role == "admin") roleLabel = "Administrator"
 
-    // ---------- FORM 1: PROFILE DETAILS ----------
+    // FORM 1: PROFILE DETAILS
     const profileForm = useFormik({
         initialValues: {
             firstname: user.firstname || "",
@@ -103,7 +103,7 @@ const Profile = () => {
         setsavedMessage("")
     }
 
-    // ---------- FORM 2: CHANGE PASSWORD ----------
+    // FORM 2: CHANGE PASSWORD
     const passwordForm = useFormik({
         initialValues: {
             currentPassword: "",
@@ -138,7 +138,7 @@ const Profile = () => {
 
             <div className="row g-4">
 
-                {/* ===== LEFT: PROFILE DETAILS ===== */}
+                {/* LEFT: PROFILE DETAILS */}
                 <div className="col-lg-7">
                     <form className="ia-side-card" onSubmit={profileForm.handleSubmit} noValidate>
                         <h2 className="h5 mb-3">Profile details</h2>
@@ -238,7 +238,7 @@ const Profile = () => {
                     </form>
                 </div>
 
-                {/* ===== RIGHT: ACCOUNT + PASSWORD ===== */}
+                {/* RIGHT: ACCOUNT + PASSWORD */}
                 <div className="col-lg-5 d-flex flex-column gap-4">
 
                     {/* ACCOUNT SUMMARY */}

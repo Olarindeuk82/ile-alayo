@@ -14,7 +14,7 @@ export const MainLayout = () => {
   let showFooter = false
   if (path == "/") showFooter = true
   if (path == "/listings") showFooter = true
-  if (path.startsWith("/listings/")) showFooter = true   // e.g. /listings/6750ab...
+  if (path.startsWith("/listings/")) showFooter = true   // like /listings/6750ab...
   if (path == "/favourites") showFooter = true
   if (path == "/terms") showFooter = true
   if (path == "/privacy") showFooter = true

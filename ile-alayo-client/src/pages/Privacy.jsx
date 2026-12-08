@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { CONTACT_EMAIL, LEGAL_UPDATED } from '../utils/constants'
 
-// Privacy policy: what we collect, why, who sees it, and the user's rights
+// Privacy policy: what the app collects, why, who sees it, and the user's rights
 // under the Nigeria Data Protection Act 2023.
 const Privacy = () => {
     return (

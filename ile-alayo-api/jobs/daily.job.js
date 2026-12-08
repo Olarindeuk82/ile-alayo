@@ -23,7 +23,7 @@ const runDailyJob = async () => {
 
     let remindedCount = 0
     for (const listing of listings) {
-        // Skip if we already reminded them since they last confirmed
+        // skip if a reminder was already sent since the last confirm
         const alreadyReminded = listing.reminderSentAt && listing.reminderSentAt > listing.lastConfirmedAt
         if (alreadyReminded || !listing.landlord) {
             continue

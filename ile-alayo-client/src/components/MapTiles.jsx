@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react'
 import { TileLayer } from 'react-leaflet'
 
-// Map pictures. We try them in order: if one server can't be reached, we move to the next.
+// map tiles - tried in order, if one server can't be reached move to the next
 // (Some Nigerian networks block OpenStreetMap's main server, so the backups matter.)
 const MAP_PROVIDERS = [
     {
@@ -38,7 +38,7 @@ const MapTiles = () => {
     }
 
     return (
-        // "key" makes React rebuild the layer when we switch provider
+        // "key" makes React rebuild the layer when the provider switches
         <TileLayer
             key={providerIndex}
             attribution={MAP_PROVIDERS[providerIndex].attribution}

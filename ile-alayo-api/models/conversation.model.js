@@ -13,7 +13,7 @@ const ConversationSchema = new mongoose.Schema({
     renterUnread: { type: Number, default: 0 },
     landlordUnread: { type: Number, default: 0 },
 
-    // We email at most once every 30 minutes per conversation
+    // max one email every 30 minutes per conversation
     renterLastEmailAt: { type: Date },
     landlordLastEmailAt: { type: Date }
 

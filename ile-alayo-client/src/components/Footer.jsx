@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom"
 
-// The developer's details. Fill in any that are empty and they will show in the footer.
+// developer details - empty ones are hidden in the footer
 const DEVELOPER = {
   name: "Trusted Dev",
   email: "olarinde.uk@gmail.com",

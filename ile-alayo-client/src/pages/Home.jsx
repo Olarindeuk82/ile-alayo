@@ -75,7 +75,7 @@ const Home = () => {
         }
     }
 
-    // Open the listings page with the chosen filters in the address, e.g. /listings?state=Lagos&type=flat
+    // Open the listings page with the chosen filters in the address, like /listings?state=Lagos&type=flat
     const search = (e) => {
         e.preventDefault()
         let address = `/listings?state=${state}`

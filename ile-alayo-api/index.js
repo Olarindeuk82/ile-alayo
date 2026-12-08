@@ -1,4 +1,4 @@
-// Custom DNS only on your own machine, not on Vercel
+// custom DNS for local only, not on Vercel
 if (!process.env.VERCEL) {
     require("dns").setServers(["8.8.8.8", "1.1.1.1"]);
 }
@@ -12,14 +12,14 @@ dotenv.config();
 
 const app = express();
 
-// Vercel sits in front of our app, this lets rate limiting see the real user IP
+// Vercel sits in front of the app, this lets rate limiting see the real user IP
 app.set("trust proxy", 1);
 
 app.use(helmet());
 app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 app.use(express.json({ limit: "10mb" }));
 
-// Only our React app is allowed to call this API
+// only the React app can call this API
 app.use(cors({
     origin: process.env.CLIENT_URL
 }));

@@ -15,7 +15,7 @@ const MAX_PHOTOS = 10
 const MIN_PHOTOS_TO_PUBLISH = 3
 
 // One labelled input box with its error message.
-// We use it for the many simple boxes on this form so the page isn't 1000 lines long.
+// reused for the simple boxes on this form so the page isn't 1000 lines long
 const TextField = ({ formik, name, label, type = "text", placeholder = "", hint = "" }) => {
     const hasError = formik.touched[name] && formik.errors[name]
     return (
@@ -120,7 +120,7 @@ const ListingForm = () => {
                 const listingId = response.data.data._id
 
                 // 2. Publish it if they clicked "Publish"
-                // (if publishing fails, the listing is still saved, so we go to the list and explain)
+                // (if publishing fails, the listing is still saved - go to the list and show why)
                 if (wantsToPublish) {
                     try {
                         let publishResponse = await axios.post(`${import.meta.env.VITE_BASE_URL}/listings/${listingId}/publish`, {}, authHeader)
@@ -281,7 +281,7 @@ const ListingForm = () => {
 
             <form onSubmit={formik.handleSubmit} noValidate>
 
-                {/* ===== THE BASICS ===== */}
+                {/* THE BASICS */}
                 <div className="ia-form-section">
                     <h2 className="h6 ia-form-title">The basics</h2>
                     <TextField formik={formik} name="title" label="Title" placeholder="e.g. Spacious 2 bedroom flat in Lekki Phase 1" />
@@ -328,7 +328,7 @@ const ListingForm = () => {
                     </div>
                 </div>
 
-                {/* ===== PRICE ===== */}
+                {/* PRICE */}
                 <div className="ia-form-section">
                     <h2 className="h6 ia-form-title">Price (₦)</h2>
                     <div className="row g-2">
@@ -389,7 +389,7 @@ const ListingForm = () => {
                     </div>
                 </div>
 
-                {/* ===== LOCATION ===== */}
+                {/* LOCATION */}
                 <div className="ia-form-section">
                     <h2 className="h6 ia-form-title">Location</h2>
                     <div className="row g-2">
@@ -424,7 +424,7 @@ const ListingForm = () => {
                     {formik.submitCount > 0 && formik.errors.latitude && <small className="ia-error d-block">{formik.errors.latitude}</small>}
                 </div>
 
-                {/* ===== PHOTOS ===== */}
+                {/* PHOTOS */}
                 <div className="ia-form-section">
                     <h2 className="h6 ia-form-title">Photos <span className="text-secondary fw-normal">({images.length}/{MAX_PHOTOS})</span></h2>
                     <p className="small text-secondary">
@@ -471,7 +471,7 @@ const ListingForm = () => {
                     {photoError && <small className="ia-error d-block mt-2">{photoError}</small>}
                 </div>
 
-                {/* ===== BUTTONS ===== */}
+                {/* BUTTONS */}
                 {!isApproved && !isLive && (
                     <div className="alert alert-light border small">
                         <i className="bi bi-info-circle me-1"></i>

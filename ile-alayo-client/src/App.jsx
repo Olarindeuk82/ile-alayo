@@ -37,7 +37,7 @@ const App = () => {
   const dispatch = useDispatch()
 
   // When the app opens, get the latest user details from the API
-  // (e.g. their email got confirmed or an admin approved them while they were away)
+  // (like their email got confirmed or an admin approved them while they were away)
   useEffect(() => {
     const refreshUser = async () => {
       const token = cookies.get("token")

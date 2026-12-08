@@ -1,6 +1,6 @@
 // Pusher does the job Socket.io would do on a normal server:
 // it keeps the live connection to each browser so new chat messages show up instantly.
-// Our API saves the message to MongoDB, then tells Pusher to deliver it.
+// API saves the message to MongoDB, then Pusher delivers it
 const Pusher = require("pusher")
 
 let pusher = null

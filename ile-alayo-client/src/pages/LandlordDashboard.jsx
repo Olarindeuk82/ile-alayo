@@ -13,7 +13,7 @@ const LandlordDashboard = () => {
     const [listings, setlistings] = useState([])
     const [loading, setloading] = useState(true)
 
-    // Load their listings so we can show the counts
+    // load their listings to show the counts
     useEffect(() => {
         const loadListings = async () => {
             try {

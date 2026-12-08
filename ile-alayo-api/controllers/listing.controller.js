@@ -17,7 +17,7 @@ const TYPES = ["single-room", "self-contain", "mini-flat", "flat", "duplex", "bu
 const MAX_PHOTOS = 10
 const MIN_PHOTOS_TO_PUBLISH = 3
 
-// ---------- small helpers ----------
+
 
 // Turns "1,500,000" or "1500000" into 1500000. Empty becomes 0.
 const toNumber = (value) => {
@@ -86,7 +86,7 @@ const checkListingData = (body) => {
         return "Drop a pin on the map to show where the property is"
     }
 
-    // Photos must be ones uploaded through our own API
+    // photos must come from the upload endpoint
     const images = body.images || []
     if (images.length > MAX_PHOTOS) {
         return `You can add up to ${MAX_PHOTOS} photos`
@@ -160,7 +160,7 @@ const daysLeft = (listing) => {
     return left < 0 ? 0 : left
 }
 
-// ---------- controllers ----------
+// controllers
 
 // Uploads ONE photo and sends back its link. The form keeps the list of photos,
 // and they're saved to the listing when the landlord clicks Save.
@@ -514,11 +514,9 @@ const deleteListing = async (req, res) => {
     }
 }
 
-// ======================================================
 // PUBLIC: search and listing details (no login needed)
-// ======================================================
 
-// Makes typed text safe to use inside a search pattern, e.g. "Lekki (Phase 1)"
+// Makes typed text safe to use inside a search pattern, like "Lekki (Phase 1)"
 const escapeText = (text) => {
     return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 }
@@ -529,7 +527,7 @@ const publicListing = (listing) => {
     if (listing.landlord) {
         landlord = {
             id: listing.landlord._id,
-            // first name and the first letter of the last name, e.g. "Kolawole O."
+            // first name and the first letter of the last name, like "Kolawole O."
             name: `${listing.landlord.firstname} ${listing.landlord.lastname ? listing.landlord.lastname[0] + "." : ""}`,
             photo: listing.landlord.photo ? listing.landlord.photo.secure_url : "",
             verified: listing.landlord.landlordStatus == "approved",
@@ -583,8 +581,8 @@ const searchListings = async (req, res) => {
             filter.type = type
         }
 
-        // Price range. We turn the typed prices into yearly amounts and compare them
-        // with each home's yearly rent, so ₦150,000 a week and ₦7.8m a year match fairly.
+        // Price range: typed prices are converted to yearly amounts
+        // so a ₦150k/week shortlet and a ₦7.8m/year flat can match the same search
         const min = toNumber(minPrice) * PERIODS_IN_A_YEAR[per]
         const max = toNumber(maxPrice) * PERIODS_IN_A_YEAR[per]
         if (min > 0 || max > 0) {
@@ -638,7 +636,7 @@ const searchListings = async (req, res) => {
     }
 }
 
-// GET /listings/:id — one live listing for the details page
+// GET /listings/:id (one live listing for the details page)
 const getListing = async (req, res) => {
     const { id } = req.params
     try {

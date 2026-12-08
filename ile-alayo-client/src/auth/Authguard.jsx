@@ -6,7 +6,7 @@ import Cookies from 'universal-cookie'
 const cookies = new Cookies()
 
 // Only logged-in users get through.
-// allowedRoles: e.g. ["landlord"]. Leave it empty to allow any role.
+// allowedRoles: like ["landlord"]. Leave it empty to allow any role.
 // skipOnboardingCheck: true only for the onboarding page itself.
 const Authguard = ({ redirectPath = "/login", allowedRoles = [], skipOnboardingCheck = false, children }) => {
   const token = cookies.get("token")

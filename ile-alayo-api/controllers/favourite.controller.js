@@ -30,7 +30,7 @@ const getFavourites = async (req, res) => {
         const listings = await ListingModel.find({ _id: { $in: req.user.favourites } })
             .populate("landlord", "firstname lastname photo landlordStatus createdAt")
 
-        // MongoDB doesn't keep the order, so we put them back in the order they were saved (newest first)
+        // MongoDB doesn't keep the order, so they are put back in the order they were saved (newest first)
         let results = []
         for (let i = req.user.favourites.length - 1; i >= 0; i--) {
             for (let j = 0; j < listings.length; j++) {

@@ -62,7 +62,7 @@ const Navbar = () => {
     }
   }
 
-  // ---------- LIGHT / DARK MODE ----------
+  // LIGHT / DARK MODE
   useEffect(() => {
     applyTheme(theme)
   }, [theme])
@@ -75,7 +75,7 @@ const Navbar = () => {
     }
   }
 
-  // ---------- CLOSE MENUS WHEN THE PAGE CHANGES OR YOU CLICK OUTSIDE ----------
+  // CLOSE MENUS WHEN THE PAGE CHANGES OR YOU CLICK OUTSIDE
   useEffect(() => {
     close()
   }, [location.pathname, location.search])
@@ -90,7 +90,7 @@ const Navbar = () => {
     return () => document.removeEventListener("mousedown", clickOutside)
   }, [])
 
-  // ---------- UNREAD MESSAGES ----------
+  // UNREAD MESSAGES
   // Checked on every page change, and live when a message arrives.
   useEffect(() => {
     if (!canChat) {
@@ -121,7 +121,7 @@ const Navbar = () => {
     }
   }, [user ? user.id : "", location.pathname])
 
-  // ---------- SAVED HOMES COUNT (renters) ----------
+  // SAVED HOMES COUNT (renters)
   // Checked on every page change, so it updates after you tap a heart and move on.
   useEffect(() => {
     if (!isRenter) {
@@ -252,7 +252,7 @@ const Navbar = () => {
 
         <div className={`collapse navbar-collapse ${open ? "show" : ""}`}>
 
-          {/* ---------- MAIN LINKS ---------- */}
+          {/* MAIN LINKS */}
           <ul className="navbar-nav ia-nav-links me-auto">
 
             {/* Phones: "Find a home" first. Desktop: the logo already takes you there. */}
@@ -330,7 +330,7 @@ const Navbar = () => {
             )}
           </ul>
 
-          {/* ---------- RIGHT SIDE (desktop) ---------- */}
+          {/* RIGHT SIDE (desktop) */}
           <div className="d-none d-xl-flex align-items-center gap-2">
             {themeButton}
 
@@ -405,7 +405,7 @@ const Navbar = () => {
             )}
           </div>
 
-          {/* ---------- PHONE MENU: account part ---------- */}
+          {/* PHONE MENU: account part */}
           <div className="d-xl-none ia-mobile-account">
 
             {/* Signed in: name + account links */}

@@ -51,7 +51,7 @@ const AdminLandlords = ({ onChange }) => {
 
     // Opens a document in a new tab using a private link that lasts 10 minutes
     const openDocument = async (landlordId, docId) => {
-        // We open the tab first, before waiting for the API,
+        // open the tab first, before waiting for the API,
         // otherwise the browser treats it as a pop-up and blocks it
         const newTab = window.open("", "_blank")
         try {

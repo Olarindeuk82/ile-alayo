@@ -192,7 +192,7 @@ const ListingDetails = () => {
             </button>
 
             <div className="row g-4 mt-1">
-                {/* ===== LEFT: photos, details, map ===== */}
+                {/* LEFT: photos, details, map */}
                 <div className="col-lg-8">
 
                     {/* PHOTOS */}
@@ -254,7 +254,7 @@ const ListingDetails = () => {
                     </div>
                 </div>
 
-                {/* ===== RIGHT: price, buttons, landlord ===== */}
+                {/* RIGHT: price, buttons, landlord */}
                 <div className="col-lg-4">
                     <div className="ia-side-card">
                         <div className="ia-price fs-3">{formatNaira(listing.rent)}<span className="fs-6 text-secondary fw-normal"> {perPeriod(listing.rentPeriod)}</span></div>

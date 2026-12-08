@@ -11,13 +11,13 @@ export const PROPERTY_TYPES = [
 ]
 
 // Where people can contact Ilé Aláyọ̀ about privacy, terms or their account.
-// Change this to a support address (e.g. support@yourdomain.com) when you have one.
+
 export const CONTACT_EMAIL = "olarinde.uk@gmail.com"
 
-// The date the Terms and Privacy pages were last changed. Update it whenever you edit them.
+// date the Terms and Privacy pages were last changed - update when editing them
 export const LEGAL_UPDATED = "6 December 2026"
 
-// How often rent is paid (must match the API's utils/rentPeriods.js)
+// How often rent is paid (which matches the API's utils/rentPeriods.js)
 export const RENT_PERIODS = [
     { value: "year", label: "Per year" },
     { value: "month", label: "Per month" },
@@ -30,7 +30,7 @@ export const perPeriod = (period) => {
     return "/" + (period || "year")
 }
 
-// Short version for small map price tags: yearly shows nothing extra, e.g. "₦450k",
+// Short version for small map price tags: yearly shows nothing extra, like "₦450k",
 // others show "₦50k/wk", "₦150k/mo", "₦15k/night"
 export const shortPeriod = (period) => {
     if (period == "month") return "/mo"
@@ -55,7 +55,7 @@ export const NIGERIAN_STATES = [
     "Yobe", "Zamfara"
 ]
 
-// 1500000 -> "₦1,500,000"
+// 1500000 to "₦1,500,000"
 export const formatNaira = (amount) => {
     return "₦" + Number(amount || 0).toLocaleString("en-NG")
 }
@@ -69,7 +69,7 @@ export const homePageFor = (user) => {
     return "/listings"
 }
 
-// 1500000 -> "₦1.5m", 750000 -> "₦750k" (short prices for map pins)
+// 1500000 to "₦1.5m", 750000 to "₦750k" (short prices for map pins)
 export const shortNaira = (amount) => {
     const number = Number(amount || 0)
     if (number >= 1000000) {

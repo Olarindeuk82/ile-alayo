@@ -17,10 +17,10 @@ const { reportListing } = require("../controllers/admin.controller");
 const { verifyAuth, checkRole, checkEmailVerified, checkApprovedLandlord } = require("../middleware/auth.middleware");
 const router = express.Router();
 
-// ---------- PUBLIC: anyone can search and view live listings ----------
+// PUBLIC: anyone can search and view live listings
 router.get("/", searchListings)
 
-// ---------- LANDLORD: managing their own listings ----------
+// LANDLORD: managing their own listings
 
 // Landlords must confirm their email before adding listings
 router.post("/images", verifyAuth, checkRole("landlord"), checkEmailVerified, uploadListingImage)

@@ -1,6 +1,6 @@
 // Light / dark mode.
 // The choice is saved in the browser (localStorage) so it stays after a refresh.
-// The first time someone visits, we follow their phone or computer setting.
+// first visit: follow the phone or computer setting
 
 const THEME_KEY = "ia_theme"
 
@@ -12,7 +12,7 @@ export const getStartingTheme = () => {
             return saved
         }
     } catch {
-        // storage unavailable — ignore
+        // storage not available - ignore
     }
 
     // Nothing saved yet: use the device setting
@@ -23,12 +23,12 @@ export const getStartingTheme = () => {
 }
 
 // Puts the theme on the page and saves it.
-// Bootstrap reads data-bs-theme, and our own colours in theme.css read it too.
+// Bootstrap reads data-bs-theme, theme.css colours read it too
 export const applyTheme = (theme) => {
     document.documentElement.setAttribute("data-bs-theme", theme)
     try {
         localStorage.setItem(THEME_KEY, theme)
     } catch {
-        // storage unavailable — ignore
+        // storage not available - ignore
     }
 }

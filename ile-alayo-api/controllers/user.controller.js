@@ -11,7 +11,6 @@ cloudinary.config({
     api_secret: process.env.CLOUD_API_SECRET
 })
 
-// ---------- small helpers ----------
 
 // Creates the login token. It lasts 1 day, then the user logs in again.
 const createToken = (user) => {
@@ -23,7 +22,7 @@ const createLinkCode = () => {
     return crypto.randomBytes(32).toString("hex")
 }
 
-// We save only a scrambled (hashed) copy of the link code in the database,
+// only a hashed copy of the link code is saved in the db,
 // so even someone who reads the database can't use the links
 const hashCode = (code) => {
     return crypto.createHash("sha256").update(code).digest("hex")
@@ -55,7 +54,7 @@ const isStrongPassword = (password) => {
     return password.length >= 8 && /[A-Za-z]/.test(password) && /[0-9]/.test(password)
 }
 
-// ---------- controllers ----------
+// controllers
 
 const registerUser = async (req, res) => {
     const { firstname, lastname, email, password, role } = req.body
@@ -369,7 +368,7 @@ const completeOnboarding = async (req, res) => {
     }
 }
 
-// ---------- PROFILE PAGE ----------
+// PROFILE PAGE
 
 // Update name, phone and photo. Email can't be changed here.
 // photo: a new photo as a base64 string (optional)
@@ -400,7 +399,7 @@ const updateProfile = async (req, res) => {
         user.lastname = lastname.trim()
         user.phone = phone || ""
 
-        // The id of the old photo on Cloudinary, so we can delete it after a change
+        // old photo id on Cloudinary, deleted after a change
         let oldPhotoId = ""
         if (user.photo && user.photo.public_id) {
             oldPhotoId = user.photo.public_id
@@ -424,7 +423,7 @@ const updateProfile = async (req, res) => {
         await user.save()
 
         // Delete the old photo from Cloudinary if it was replaced or removed.
-        // If this fails we only log it: the profile is already saved.
+        // if this fails just log it - the profile is already saved
         if (oldPhotoId && (photo || removePhoto)) {
             try {
                 await cloudinary.uploader.destroy(oldPhotoId)

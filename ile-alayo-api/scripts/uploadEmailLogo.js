@@ -12,7 +12,7 @@ cloudinary.config({
 })
 
 const uploadLogo = async () => {
-    // The logo lives in the React project: ile Alayo CLIENT/public/brand
+    // logo is in the React project: ile-alayo-client/public/brand
     const logoPath = path.join(__dirname, "..", "..", "ile Alayo CLIENT", "public", "brand", "ile-alayo-logo-h96.png")
 
     try {

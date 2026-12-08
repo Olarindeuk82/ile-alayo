@@ -2,7 +2,7 @@
 const mongoose = require("mongoose");
 
 // On Vercel the same function is reused between requests,
-// so we keep the connection in a global variable instead of reconnecting every time.
+// so the connection is kept in a global variable instead of reconnecting every time
 let cached = global.mongoose || (global.mongoose = { conn: null, promise: null });
 
 async function connectDB() {

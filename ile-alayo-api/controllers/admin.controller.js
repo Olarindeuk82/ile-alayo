@@ -8,16 +8,14 @@ const { sendListingHiddenEmail, sendAccountSuspendedEmail } = require("../utils/
 const REASONS = ["fake-listing", "already-rented", "wrong-price-or-fees", "wrong-location", "asked-for-payment-before-viewing", "other"]
 const SUSPENDED_REASON = "Landlord account suspended"
 
-// Makes typed text safe to use inside a search pattern
+//to make the typed text safe to use inside a search pattern
 const escapeText = (text) => {
     return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 }
 
-// ======================================================
-// RENTERS: report a listing
-// ======================================================
+//listing report section
 
-// POST /listings/:id/report  { reason, details }
+// POST REQUEST
 const reportListing = async (req, res) => {
     const { id } = req.params
     const { reason, details } = req.body
@@ -45,7 +43,7 @@ const reportListing = async (req, res) => {
             })
         }
 
-        // Each renter can report a listing only once
+        // renters reporting listing once
         const already = await ReportModel.findOne({ listing: listing._id, reporter: req.user._id })
         if (already) {
             return res.status(400).send({
@@ -73,9 +71,7 @@ const reportListing = async (req, res) => {
     }
 }
 
-// ======================================================
 // ADMIN: overview
-// ======================================================
 
 // Numbers for the top of the admin page
 const getStats = async (req, res) => {
@@ -102,7 +98,7 @@ const getStats = async (req, res) => {
     }
 }
 
-// Runs the 14-day expiry check now, instead of waiting for tomorrow morning
+// Runs the 14-day expiry check, instead of waiting for the next day
 const runDailyJobNow = async (req, res) => {
     try {
         const result = await runDailyJob()
@@ -118,17 +114,17 @@ const runDailyJobNow = async (req, res) => {
     }
 }
 
-// ======================================================
-// ADMIN: reports
-// ======================================================
 
-// GET /admin/reports?status=open  (open, resolved or dismissed)
+// ADMIN: reports
+
+
+// GET REQUESTS 
 const getReports = async (req, res) => {
     let status = req.query.status || "open"
     if (status != "open" && status != "resolved" && status != "dismissed") status = "open"
     try {
         const reports = await ReportModel.find({ status: status })
-            .sort({ createdAt: status == "open" ? 1 : -1 }) // open: oldest first
+            .sort({ createdAt: status == "open" ? 1 : -1 }) // to open: oldest first
             .limit(200)
             .populate("reporter", "firstname lastname email")
             .populate({
@@ -149,7 +145,7 @@ const getReports = async (req, res) => {
     }
 }
 
-// Closes one report without action ("this listing is fine")
+// Closes one report without action (i.e "this listing is fine")
 const dismissReport = async (req, res) => {
     const { id } = req.params
     try {
@@ -174,11 +170,11 @@ const dismissReport = async (req, res) => {
     }
 }
 
-// ======================================================
-// ADMIN: listings
-// ======================================================
 
-// GET /admin/listings?status=active&q=lekki  (every listing, any status)
+// ADMIN: listings
+
+
+// GET REQUEST
 const getAllListings = async (req, res) => {
     const { status, q } = req.query
     try {
@@ -243,7 +239,7 @@ const hideListing = async (req, res) => {
     }
 }
 
-// Brings a hidden listing back. It goes live again if it can, otherwise to the landlord's drafts.
+// Brings a hidden listing back
 const restoreListing = async (req, res) => {
     const { id } = req.params
     try {
@@ -278,11 +274,9 @@ const restoreListing = async (req, res) => {
     }
 }
 
-// ======================================================
 // ADMIN: users
-// ======================================================
 
-// GET /admin/users?role=landlord&q=kola
+// GET REQUEST
 const getUsers = async (req, res) => {
     const { role, q } = req.query
     try {
@@ -331,7 +325,7 @@ const suspendUser = async (req, res) => {
         user.suspended = true
         await user.save()
 
-        // Take the landlord's homes off the site (marked so we can bring them back later)
+        // Take the landlord's homes off the site 
         let hiddenCount = 0
         if (user.role == "landlord") {
             const result = await ListingModel.updateMany(
@@ -358,7 +352,7 @@ const suspendUser = async (req, res) => {
     }
 }
 
-// Lifts a suspension. Listings hidden because of it go live again.
+// Lifts a suspension
 const unsuspendUser = async (req, res) => {
     const { id } = req.params
     try {

@@ -100,7 +100,7 @@ const LandlordVerification = () => {
                 file: fileData
             }, authHeader)
 
-            // Replace the old document of this kind in our list
+            // replace the old document of this kind in the list
             let newDocs = []
             for (let i = 0; i < docs.length; i++) {
                 if (docs[i].kind != kind) newDocs.push(docs[i])

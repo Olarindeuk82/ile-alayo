@@ -28,7 +28,7 @@ export const getPusher = () => {
 
     pusher = new Pusher(import.meta.env.VITE_PUSHER_KEY, {
         cluster: import.meta.env.VITE_PUSHER_CLUSTER,
-        // Private channels: Pusher asks our API (/pusher/auth) if this user may listen
+        // private channels: Pusher asks the API (/pusher/auth) if this user may listen
         channelAuthorization: {
             endpoint: `${import.meta.env.VITE_BASE_URL}/pusher/auth`,
             transport: "ajax",
