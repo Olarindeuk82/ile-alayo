@@ -1,36 +1,40 @@
 import * as yup from "yup"
 
-// At least 8 characters, with a letter and a number (same rule as the API)
-export const PASSWORD_RULE = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/
+// At least 8 characters, with a small letter, a capital letter, a number and a symbol (same rule as the API)
+export const PASSWORD_RULE = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/
+export const PASSWORD_MESSAGE = "Password needs 8+ characters, a capital letter, a small letter, a number and a symbol"
+
+// Names: letters only (accents like Ọlá are fine), spaces, hyphens and apostrophes like O'Neil
+export const NAME_RULE = /^[\p{L}\p{M}' -]+$/u
 
 // Nigerian phone number like 08012345678 or +2348012345678
 export const PHONE_RULE = /^(\+234|0)[789][01]\d{8}$/
 
 export const registerSchema = yup.object({
-    firstname: yup.string().min(2, "Minimum of two characters").required("Firstname is required"),
-    lastname: yup.string().min(2, "Minimum of two characters").required("Lastname is required"),
-    email: yup.string().email("Invalid email address").required("Email is required"),
-    password: yup.string().required("Password is required").matches(PASSWORD_RULE, "Password must be at least 8 characters with a letter and a number"),
+    firstname: yup.string().trim().min(2, "Minimum of two characters").matches(NAME_RULE, "Letters only, no numbers or symbols").required("Firstname is required"),
+    lastname: yup.string().trim().min(2, "Minimum of two characters").matches(NAME_RULE, "Letters only, no numbers or symbols").required("Lastname is required"),
+    email: yup.string().trim().email("Invalid email address").required("Email is required"),
+    password: yup.string().required("Password is required").matches(PASSWORD_RULE, PASSWORD_MESSAGE),
     role: yup.string().oneOf(["renter", "landlord"], "Choose renter or landlord").required("Choose renter or landlord")
 })
 
 export const loginSchema = yup.object({
-    email: yup.string().email("Invalid email address").required("Email is required"),
+    email: yup.string().trim().email("Invalid email address").required("Email is required"),
     password: yup.string().required("Password is required")
 })
 
 export const forgotPasswordSchema = yup.object({
-    email: yup.string().email("Invalid email address").required("Email is required")
+    email: yup.string().trim().email("Invalid email address").required("Email is required")
 })
 
 export const resetPasswordSchema = yup.object({
-    password: yup.string().required("Password is required").matches(PASSWORD_RULE, "Password must be at least 8 characters with a letter and a number"),
+    password: yup.string().required("Password is required").matches(PASSWORD_RULE, PASSWORD_MESSAGE),
     confirmPassword: yup.string().oneOf([yup.ref("password")], "Passwords do not match").required("Confirm your password")
 })
 
 export const onboardingSchema = (isLandlord) => yup.object({
-    firstname: yup.string().min(2, "Minimum of two characters").required("Firstname is required"),
-    lastname: yup.string().min(2, "Minimum of two characters").required("Lastname is required"),
+    firstname: yup.string().trim().min(2, "Minimum of two characters").matches(NAME_RULE, "Letters only, no numbers or symbols").required("Firstname is required"),
+    lastname: yup.string().trim().min(2, "Minimum of two characters").matches(NAME_RULE, "Letters only, no numbers or symbols").required("Lastname is required"),
     phone: isLandlord
         ? yup.string().matches(PHONE_RULE, "Enter a Nigerian number, e.g. 08012345678").required("Phone number is required")
         : yup.string().matches(PHONE_RULE, { message: "Enter a Nigerian number, e.g. 08012345678", excludeEmptyString: true })
@@ -78,6 +82,6 @@ export const profileSchema = (isLandlord) => onboardingSchema(isLandlord)
 // Profile page: change password while logged in
 export const changePasswordSchema = yup.object({
     currentPassword: yup.string().required("Enter your current password"),
-    newPassword: yup.string().required("Enter a new password").matches(PASSWORD_RULE, "Password must be at least 8 characters with a letter and a number"),
+    newPassword: yup.string().required("Enter a new password").matches(PASSWORD_RULE, PASSWORD_MESSAGE),
     confirmPassword: yup.string().oneOf([yup.ref("newPassword")], "Passwords do not match").required("Confirm your new password")
 })

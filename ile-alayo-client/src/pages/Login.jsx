@@ -22,7 +22,8 @@ const Login = () => {
             password: ""
         },
         onSubmit: async (values) => {
-            let body = { email: values.email, password: values.password };
+            // trim() removes spaces typed before or after the email
+            let body = { email: values.email.trim(), password: values.password };
             try {
                 let response = await axios.post(`${import.meta.env.VITE_BASE_URL}/login`, body)
                 if (response.status == 200) {

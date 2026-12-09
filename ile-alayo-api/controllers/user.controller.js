@@ -49,19 +49,37 @@ const isValidEmail = (email) => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
 }
 
-// At least 8 characters, one letter and one number
+// At least 8 characters, a small letter, a capital letter, a number and a symbol
 const isStrongPassword = (password) => {
-    return password.length >= 8 && /[A-Za-z]/.test(password) && /[0-9]/.test(password)
+    return password.length >= 8 &&
+        /[a-z]/.test(password) &&
+        /[A-Z]/.test(password) &&
+        /[0-9]/.test(password) &&
+        /[^A-Za-z0-9]/.test(password)
+}
+
+const PASSWORD_MESSAGE = "Password needs 8+ characters, a capital letter, a small letter, a number and a symbol"
+
+// Letters only (accents like Ọlá are fine), spaces, hyphens and apostrophes. At least 2 characters.
+const isValidName = (name) => {
+    return name.trim().length >= 2 && /^[\p{L}\p{M}' -]+$/u.test(name.trim())
 }
 
 // controllers
 
 const registerUser = async (req, res) => {
-    const { firstname, lastname, email, password, role } = req.body
+    const { firstname, lastname, password, role } = req.body
+    // remove spaces typed before or after the email
+    const email = (req.body.email || "").trim().toLowerCase()
     try {
         if (!firstname || !lastname || !email || !password || !role) {
             return res.status(400).send({
                 message: "All fields are required"
+            })
+        }
+        if (!isValidName(firstname) || !isValidName(lastname)) {
+            return res.status(400).send({
+                message: "Names can only have letters, at least 2 characters"
             })
         }
         if (!isValidEmail(email)) {
@@ -71,7 +89,7 @@ const registerUser = async (req, res) => {
         }
         if (!isStrongPassword(password)) {
             return res.status(400).send({
-                message: "Password must be at least 8 characters with a letter and a number"
+                message: PASSWORD_MESSAGE
             })
         }
         // People can only sign up as renter or landlord. Admins are created with a script.
@@ -81,7 +99,7 @@ const registerUser = async (req, res) => {
             })
         }
 
-        const existingUser = await UserModel.findOne({ email: email.toLowerCase() })
+        const existingUser = await UserModel.findOne({ email: email })
         if (existingUser) {
             return res.status(400).send({
                 message: "Account already exists"
@@ -95,8 +113,8 @@ const registerUser = async (req, res) => {
         const emailCode = createLinkCode()
 
         const user = await UserModel.create({
-            firstname,
-            lastname,
+            firstname: firstname.trim(),
+            lastname: lastname.trim(),
             email,
             password: hashedPassword,
             role,
@@ -192,7 +210,8 @@ const resendVerification = async (req, res) => {
 }
 
 const loginUser = async (req, res) => {
-    const { email, password } = req.body
+    const { password } = req.body
+    const email = (req.body.email || "").trim().toLowerCase()
     try {
         if (!email || !password) {
             return res.status(400).send({
@@ -200,7 +219,7 @@ const loginUser = async (req, res) => {
             })
         }
 
-        const isUser = await UserModel.findOne({ email: email.toLowerCase() }).select("+password")
+        const isUser = await UserModel.findOne({ email: email }).select("+password")
         if (!isUser) {
             return res.status(400).send({
                 message: "Invalid credentials"
@@ -244,7 +263,7 @@ const getMe = async (req, res) => {
 }
 
 const forgotPassword = async (req, res) => {
-    const { email } = req.body
+    const email = (req.body.email || "").trim().toLowerCase()
     try {
         if (!email) {
             return res.status(400).send({
@@ -252,7 +271,7 @@ const forgotPassword = async (req, res) => {
             })
         }
 
-        const user = await UserModel.findOne({ email: email.toLowerCase() })
+        const user = await UserModel.findOne({ email: email })
         if (user && !user.suspended) {
             const resetCode = createLinkCode()
             user.resetToken = hashCode(resetCode)
@@ -283,7 +302,7 @@ const resetPassword = async (req, res) => {
         }
         if (!isStrongPassword(password)) {
             return res.status(400).send({
-                message: "Password must be at least 8 characters with a letter and a number"
+                message: PASSWORD_MESSAGE
             })
         }
 
@@ -337,8 +356,14 @@ const completeOnboarding = async (req, res) => {
             })
         }
 
-        if (firstname) user.firstname = firstname
-        if (lastname) user.lastname = lastname
+        if ((firstname && !isValidName(firstname)) || (lastname && !isValidName(lastname))) {
+            return res.status(400).send({
+                message: "Names can only have letters, at least 2 characters"
+            })
+        }
+
+        if (firstname) user.firstname = firstname.trim()
+        if (lastname) user.lastname = lastname.trim()
         if (phone) user.phone = phone
 
         // Photo is optional (sent as a base64 string, like on the register page)
@@ -378,9 +403,9 @@ const updateProfile = async (req, res) => {
     try {
         const user = req.user
 
-        if (!firstname || firstname.trim().length < 2 || !lastname || lastname.trim().length < 2) {
+        if (!firstname || !lastname || !isValidName(firstname) || !isValidName(lastname)) {
             return res.status(400).send({
-                message: "Firstname and lastname need at least 2 characters"
+                message: "Names can only have letters, at least 2 characters"
             })
         }
         if (user.role == "landlord" && !phone) {
@@ -455,7 +480,7 @@ const changePassword = async (req, res) => {
         }
         if (!isStrongPassword(newPassword)) {
             return res.status(400).send({
-                message: "Password must be at least 8 characters with a letter and a number"
+                message: PASSWORD_MESSAGE
             })
         }
 

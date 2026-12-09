@@ -8,6 +8,7 @@ import Cookies from 'universal-cookie'
 import { setUser } from '../redux/appSlice'
 import { registerSchema } from '../utils/validation'
 import PasswordInput from '../components/PasswordInput'
+import PasswordStrength from '../components/PasswordStrength'
 
 const Register = () => {
     const cookies = new Cookies()
@@ -30,10 +31,11 @@ const Register = () => {
             role: startingRole
         },
         onSubmit: async (values) => {
+            // trim() removes spaces typed before or after
             let body = {
-                firstname: values.firstname,
-                lastname: values.lastname,
-                email: values.email,
+                firstname: values.firstname.trim(),
+                lastname: values.lastname.trim(),
+                email: values.email.trim(),
                 password: values.password,
                 role: values.role
             };
@@ -148,11 +150,10 @@ const Register = () => {
                 <div className="mb-4">
                     <label htmlFor="password" className="ia-label">Password</label>
                     <PasswordInput formik={formik} name="password" placeholder="" />
-                    {formik.touched.password && formik.errors.password ? (
+                    {formik.touched.password && formik.errors.password && (
                         <small className="ia-error">{formik.errors.password}</small>
-                    ) : (
-                        <small className="text-secondary">At least 8 characters, with a letter and a number.</small>
                     )}
+                    <PasswordStrength password={formik.values.password} />
                 </div>
 
                 {/* SUBMIT BUTTON */}

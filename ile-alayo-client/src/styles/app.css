@@ -614,6 +614,51 @@ textarea {
   background-image: none;
 }
 
+/* Password strength bar on the Register page */
+.ia-strength {
+  margin-top: 0.5rem;
+}
+
+.ia-strength-track {
+  height: 6px;
+  background: var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.ia-strength-bar {
+  height: 100%;
+  transition: width 0.2s;
+}
+
+.ia-strength-bar.weak { background: var(--danger); }
+.ia-strength-bar.okay { background: var(--warning); }
+.ia-strength-bar.strong { background: var(--brand-500); }
+
+.ia-strength-text {
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.ia-strength-text.weak { color: var(--danger); }
+.ia-strength-text.okay { color: var(--warning); }
+.ia-strength-text.strong { color: var(--brand-text); }
+
+.ia-strength-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.ia-strength-list li.passed {
+  color: var(--brand-text);
+}
+
 /* Landlord verification + admin review cards */
 .ia-doc-card {
   display: flex;

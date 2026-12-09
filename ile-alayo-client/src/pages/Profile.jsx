@@ -280,7 +280,7 @@ const Profile = () => {
                             {passwordForm.touched.newPassword && passwordForm.errors.newPassword ? (
                                 <small className="ia-error">{passwordForm.errors.newPassword}</small>
                             ) : (
-                                <small className="text-secondary">At least 8 characters with a letter and a number.</small>
+                                <small className="text-secondary">8+ characters, with a capital letter, a small letter, a number and a symbol.</small>
                             )}
                         </div>
                         <div className="mb-4">

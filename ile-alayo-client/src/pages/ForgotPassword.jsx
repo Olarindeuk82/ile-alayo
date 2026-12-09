@@ -13,7 +13,7 @@ const ForgotPassword = () => {
         },
         onSubmit: async (values) => {
             try {
-                let response = await axios.post(`${import.meta.env.VITE_BASE_URL}/forgot-password`, { email: values.email })
+                let response = await axios.post(`${import.meta.env.VITE_BASE_URL}/forgot-password`, { email: values.email.trim() })
                 setsentMessage(response.data.message)
             } catch (error) {
                 console.log(error);
